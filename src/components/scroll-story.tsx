@@ -154,7 +154,7 @@ export function ScrollStory() {
                         }}
                       />
                       <span>
-                        {comp.index} {comp.name.split(" ")[0]}
+                        {comp.index} {comp.name}
                       </span>
                     </button>
                   ))}

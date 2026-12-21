@@ -22,6 +22,7 @@ export function AttackSimulator() {
   const [phase, setPhase] = useState<SimPhase>("idle");
   const [packetPct, setPacketPct] = useState(0);
   const [visibleLogs, setVisibleLogs] = useState<number>(0);
+  const [hoverGlow, setHoverGlow] = useState({ x: 50, y: 50, active: false });
   const rafRef = useRef<number>(0);
   const logTimerRef = useRef<number[]>([]);
 
@@ -213,8 +214,29 @@ export function AttackSimulator() {
             </div>
           </div>
 
-          {/* Animated Circuit Conduit */}
-          <div className="relative px-6 py-16 sm:px-12 sm:py-20">
+          {/* Animated Circuit Conduit — Live Cursor Color Reaction */}
+          <div
+            onPointerMove={(e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              setHoverGlow({
+                x: ((e.clientX - r.left) / r.width) * 100,
+                y: ((e.clientY - r.top) / r.height) * 100,
+                active: true,
+              });
+            }}
+            onPointerLeave={() => setHoverGlow((p) => ({ ...p, active: false }))}
+            className="relative px-6 py-16 sm:px-12 sm:py-20"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+              style={{
+                opacity: hoverGlow.active ? 1 : 0,
+                background: `radial-gradient(circle 220px at ${hoverGlow.x}% ${hoverGlow.y}%, ${
+                  shieldEnabled ? "rgba(0,96,57,0.12)" : "rgba(200,30,30,0.11)"
+                }, transparent 72%)`,
+              }}
+            />
             <div
               aria-hidden="true"
               className="absolute left-[10%] right-[10%] top-1/2 h-[1.5px] -translate-y-1/2 bg-black/12"
