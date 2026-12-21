@@ -20,7 +20,7 @@ export default async function CareersPage() {
   const roles = await getOpenRoles();
 
   return (
-    <section className="mx-auto max-w-[1200px] px-6 py-20 sm:px-10 sm:py-28">
+    <section className="mx-auto max-w-[1200px] px-6 pb-24 pt-28 sm:px-10 sm:pt-32">
       <div className="max-w-2xl">
         <p className="text-[13px] font-medium text-[#9c9ca5]">Careers</p>
         <h1 className="mt-3 text-4xl font-medium leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl">

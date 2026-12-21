@@ -29,18 +29,18 @@ export function SiteFooter() {
               <h3 className="text-[12px] font-medium text-[#9c9ca5]">Products</h3>
               <ul className="mt-4 space-y-2.5 text-[13.5px]">
                 <li>
-                  <Link href="/#bayora" className="text-zinc-300 transition-colors hover:text-white">
-                    Bayora
+                  <Link href="/#story" className="text-zinc-300 transition-colors hover:text-white">
+                    Shield Story
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#architecture" className="text-zinc-300 transition-colors hover:text-white">
-                    Architecture
+                  <Link href="/#simulator" className="text-zinc-300 transition-colors hover:text-white">
+                    Attack Simulator
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#evidence" className="text-zinc-300 transition-colors hover:text-white">
-                    Assurance report
+                  <Link href="/#instruments" className="text-zinc-300 transition-colors hover:text-white">
+                    Bayora &amp; Koala
                   </Link>
                 </li>
                 <li>

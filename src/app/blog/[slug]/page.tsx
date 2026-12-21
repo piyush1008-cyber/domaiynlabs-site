@@ -41,7 +41,7 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   return (
-    <article className="mx-auto max-w-3xl px-5 py-20 sm:px-8 sm:py-28">
+    <article className="mx-auto max-w-3xl px-5 pb-24 pt-28 sm:px-8 sm:pt-32">
       <Link
         href="/blog"
         className="inline-flex items-center gap-1.5 text-sm text-zinc-400 transition-colors hover:text-white"

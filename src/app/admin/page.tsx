@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function AdminPage() {
   return (
-    <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
+    <section className="mx-auto max-w-7xl px-5 pb-20 pt-28 sm:px-8 sm:pt-32">
       <div className="max-w-3xl">
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400">
           {SITE.name} / Internal
