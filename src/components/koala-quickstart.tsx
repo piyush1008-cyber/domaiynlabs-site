@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Check, Copy, Terminal } from "lucide-react";
+import { useSiteModals } from "./site-provider";
 
 const TABS = [
   {
@@ -21,6 +22,7 @@ const TABS = [
 export function KoalaQuickstart() {
   const [activeTab, setActiveTab] = useState<(typeof TABS)[number]["id"]>("clone");
   const [copied, setCopied] = useState(false);
+  const { showToast } = useSiteModals();
 
   const current = TABS.find((t) => t.id === activeTab) || TABS[0];
 
@@ -28,9 +30,10 @@ export function KoalaQuickstart() {
     try {
       await navigator.clipboard.writeText(current.code);
       setCopied(true);
+      showToast("Command copied to clipboard");
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Clipboard API may be unavailable in restricted contexts
+      showToast("Clipboard unavailable in this context", "info");
     }
   };
 

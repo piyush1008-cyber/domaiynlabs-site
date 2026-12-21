@@ -14,11 +14,13 @@ import {
   DEPARTMENTS,
   JOB_TYPES,
   LOCATIONS,
-  OPEN_ROLES,
+  type CareerRole,
 } from "@/lib/careers-data";
 import { SITE } from "@/lib/site-config";
+import { useSiteModals } from "./site-provider";
 
-export function CareersBoard() {
+export function CareersBoard({ roles }: { roles: CareerRole[] }) {
+  const { showToast } = useSiteModals();
   const [query, setQuery] = useState("");
   const [department, setDepartment] = useState<string>("All Departments");
   const [location, setLocation] = useState<string>("All Locations");
@@ -29,13 +31,14 @@ export function CareersBoard() {
   const [email, setEmail] = useState("");
   const [roleInterest, setRoleInterest] = useState("AI Security Research");
   const [portfolio, setPortfolio] = useState("");
+  const [website, setWebsite] = useState("");
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
 
   const filteredRoles = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return OPEN_ROLES.filter((role) => {
+    return roles.filter((role) => {
       if (department !== "All Departments" && role.department !== department) return false;
       if (location !== "All Locations" && role.location !== location) return false;
       if (jobType !== "All Types" && role.type !== jobType) return false;
@@ -47,7 +50,7 @@ export function CareersBoard() {
         role.summary.toLowerCase().includes(q)
       );
     });
-  }, [query, department, location, jobType]);
+  }, [roles, query, department, location, jobType]);
 
   const handleTalentSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -72,6 +75,7 @@ export function CareersBoard() {
           email: email.trim(),
           roleInterest,
           portfolio: portfolio.trim(),
+          website,
         }),
       });
       const data = await res.json();
@@ -79,6 +83,7 @@ export function CareersBoard() {
         setFormError(data.error || "Unable to submit right now.");
       } else {
         setSubmittedRef(data.referenceId || "TAL-OK");
+        showToast(`Talent profile saved (${data.referenceId})`);
       }
     } catch {
       setFormError("Network error. Please email us directly below.");
@@ -223,6 +228,18 @@ export function CareersBoard() {
               noValidate
               className="mt-8 grid gap-4 border-t border-white/10 pt-8 sm:grid-cols-2"
             >
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="talent-website">Website</label>
+                <input
+                  id="talent-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                />
+              </div>
               <div>
                 <label htmlFor="talent-name" className="block text-xs font-medium text-zinc-300">
                   Full name

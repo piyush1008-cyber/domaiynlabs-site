@@ -2,13 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { BLOG_POSTS } from "@/lib/blog-data";
+import { getPublishedPosts } from "@/lib/db";
 import { SITE } from "@/lib/site-config";
 import { RequestBriefingButton } from "@/components/home-cta";
 
-export function generateStaticParams() {
-  return BLOG_POSTS.map((post) => ({ slug: post.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -16,7 +14,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = BLOG_POSTS.find((p) => p.slug === slug);
+  const posts = await getPublishedPosts();
+  const post = posts.find((p) => p.slug === slug);
   if (!post) return { title: "Article not found" };
   return {
     title: post.title,
@@ -37,7 +36,8 @@ export default async function BlogPostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = BLOG_POSTS.find((p) => p.slug === slug);
+  const posts = await getPublishedPosts();
+  const post = posts.find((p) => p.slug === slug);
   if (!post) notFound();
 
   return (

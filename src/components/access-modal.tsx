@@ -1,9 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, CheckCircle2, Mail, X } from "lucide-react";
 import { SITE } from "@/lib/site-config";
 import { SelectMenu } from "./select-menu";
+import { useSiteModals } from "./site-provider";
 
 interface AccessModalProps {
   open: boolean;
@@ -24,10 +26,13 @@ export function AccessModal({ open, initialScope = "", onClose }: AccessModalPro
   const [company, setCompany] = useState("");
   const [modelType, setModelType] = useState("LLM / RAG application");
   const [scope, setScope] = useState(initialScope);
+  const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [emailMode, setEmailMode] = useState<"local_outbox" | "live_resend">("local_outbox");
   const [serverError, setServerError] = useState<string | null>(null);
+  const { showToast } = useSiteModals();
 
   useEffect(() => {
     if (open) {
@@ -90,6 +95,7 @@ export function AccessModal({ open, initialScope = "", onClose }: AccessModalPro
           company: company.trim(),
           modelType,
           scope: scope.trim(),
+          website,
         }),
       });
       const data = await res.json();
@@ -97,6 +103,8 @@ export function AccessModal({ open, initialScope = "", onClose }: AccessModalPro
         setServerError(data.error || "Unable to submit request. Please try again.");
       } else {
         setSubmittedRef(data.referenceId || "BAY-REQ");
+        setEmailMode(data.emailMode === "live_resend" ? "live_resend" : "local_outbox");
+        showToast(`Briefing request logged (${data.referenceId})`);
       }
     } catch {
       setServerError("Network error while sending request. You can also email us directly below.");
@@ -141,16 +149,30 @@ export function AccessModal({ open, initialScope = "", onClose }: AccessModalPro
             </h2>
             <p className="mx-auto mt-3 max-w-sm text-sm leading-relaxed text-zinc-400">
               Thank you, {name}. Your request for <strong className="text-zinc-200">{company}</strong>{" "}
-              has been validated and queued. Typical response time is within 1 business day.
+              is saved and automated emails have been{" "}
+              {emailMode === "live_resend"
+                ? "dispatched via Resend."
+                : "queued in the local Email Outbox."}
             </p>
             <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-              <a
-                href={mailtoHref}
-                className="inline-flex items-center justify-center gap-1.5 rounded-md border border-white/20 px-4 py-2.5 text-sm font-medium text-zinc-200 transition-colors hover:bg-white/10"
-              >
-                <Mail className="h-4 w-4" />
-                <span>Send copy via email</span>
-              </a>
+              {emailMode === "local_outbox" ? (
+                <Link
+                  href="/admin"
+                  onClick={onClose}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-md border border-white/20 px-4 py-2.5 text-sm font-medium text-zinc-200 transition-colors hover:bg-white/10"
+                >
+                  <Mail className="h-4 w-4" />
+                  <span>Inspect in Console</span>
+                </Link>
+              ) : (
+                <a
+                  href={mailtoHref}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-md border border-white/20 px-4 py-2.5 text-sm font-medium text-zinc-200 transition-colors hover:bg-white/10"
+                >
+                  <Mail className="h-4 w-4" />
+                  <span>Send copy via email</span>
+                </a>
+              )}
               <button
                 type="button"
                 onClick={onClose}
@@ -176,6 +198,19 @@ export function AccessModal({ open, initialScope = "", onClose }: AccessModalPro
             </p>
 
             <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
+              {/* Honeypot anti-spam field */}
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="access-website">Website</label>
+                <input
+                  id="access-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                />
+              </div>
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label htmlFor="access-name" className="block text-xs font-medium text-zinc-300">

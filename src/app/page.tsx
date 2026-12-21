@@ -6,10 +6,12 @@ import {
   REPORT_CHECKLIST,
   VALUE_PILLARS,
 } from "@/lib/bayora-data";
+import { EXECUTIVE_FAQS, FRAMEWORK_MATRIX } from "@/lib/executive-data";
 import { SITE } from "@/lib/site-config";
 import { NeuralWaveCanvas } from "@/components/neural-wave-canvas";
 import { SecurityLayers } from "@/components/security-layers";
 import { KoalaQuickstart } from "@/components/koala-quickstart";
+import { FaqAccordion } from "@/components/faq-accordion";
 import { ExploreReportButton, RequestBriefingButton } from "@/components/home-cta";
 
 export default function HomePage() {
@@ -91,6 +93,42 @@ export default function HomePage() {
               </p>
             </Link>
           </div>
+
+          {/* Formal Executive Metrics Strip */}
+          <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-white/10 bg-white/10 lg:grid-cols-4">
+            <div className="bg-[#090a0c] px-5 py-4 sm:px-6">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
+                Defense Layers
+              </dt>
+              <dd className="mt-1 font-mono text-lg font-medium tabular-nums text-white">
+                06
+              </dd>
+            </div>
+            <div className="bg-[#090a0c] px-5 py-4 sm:px-6">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
+                Illustrative Probes
+              </dt>
+              <dd className="mt-1 font-mono text-lg font-medium tabular-nums text-white">
+                12,842
+              </dd>
+            </div>
+            <div className="bg-[#090a0c] px-5 py-4 sm:px-6">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
+                Mapped Frameworks
+              </dt>
+              <dd className="mt-1 font-mono text-lg font-medium tabular-nums text-white">
+                04
+              </dd>
+            </div>
+            <div className="bg-[#090a0c] px-5 py-4 sm:px-6">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
+                Assessment Isolation
+              </dt>
+              <dd className="mt-1 font-mono text-lg font-medium text-white">
+                Sandbox-first
+              </dd>
+            </div>
+          </dl>
         </div>
       </section>
 
@@ -317,6 +355,44 @@ export default function HomePage() {
               </div>
             ))}
           </div>
+
+          {/* Institutional Control-to-Framework Matrix Table */}
+          <div className="mt-8 overflow-hidden rounded-lg border border-black/12 bg-[#fbfbfa]">
+            <div className="flex flex-col justify-between gap-2 border-b border-black/10 px-6 py-4 sm:flex-row sm:items-center">
+              <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#111317]">
+                Control-to-Framework Coverage Matrix (Illustrative)
+              </h3>
+              <span className="font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                6 Layers × 4 Governance References
+              </span>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[680px] border-collapse text-left text-xs">
+                <thead>
+                  <tr className="border-b border-black/10 bg-zinc-100/70 font-mono text-[10px] uppercase tracking-wider text-zinc-600">
+                    <th className="px-6 py-3 font-semibold">Bayora Layer</th>
+                    <th className="px-4 py-3 font-semibold">OWASP LLM Top 10</th>
+                    <th className="px-4 py-3 font-semibold">NIST AI RMF</th>
+                    <th className="px-4 py-3 font-semibold">EU AI Act</th>
+                    <th className="px-6 py-3 font-semibold">ISO/IEC 42001</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-black/8">
+                  {FRAMEWORK_MATRIX.map((row) => (
+                    <tr key={row.layer} className="hover:bg-zinc-50">
+                      <td className="px-6 py-3.5 font-mono font-medium text-[#111317]">
+                        {row.layer}
+                      </td>
+                      <td className="px-4 py-3.5 text-zinc-700">{row.owasp}</td>
+                      <td className="px-4 py-3.5 font-mono text-zinc-700">{row.nist}</td>
+                      <td className="px-4 py-3.5 text-zinc-700">{row.euAiAct}</td>
+                      <td className="px-6 py-3.5 font-mono text-zinc-700">{row.iso42001}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -420,6 +496,34 @@ export default function HomePage() {
             <div className="lg:col-span-6">
               <KoalaQuickstart />
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* EXECUTIVE FAQ */}
+      <section
+        id="faq"
+        className="border-b border-white/10 bg-[#090a0c] py-24 sm:py-28"
+        aria-labelledby="faq-heading"
+      >
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400">
+              05 / Due Diligence
+            </p>
+            <h2
+              id="faq-heading"
+              className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-4xl"
+            >
+              Frequently asked by security &amp; review teams.
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-zinc-400">
+              Key operational details on sandbox isolation, framework alignment, and
+              engagement scoping.
+            </p>
+          </div>
+          <div className="lg:col-span-8">
+            <FaqAccordion items={EXECUTIVE_FAQS} />
           </div>
         </div>
       </section>

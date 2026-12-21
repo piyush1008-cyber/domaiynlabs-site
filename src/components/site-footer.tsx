@@ -4,7 +4,7 @@ import { SITE } from "@/lib/site-config";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-white/10 bg-[#090a0c] text-zinc-300">
+    <footer className="print-hidden border-t border-white/10 bg-[#090a0c] text-zinc-300">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -107,6 +107,11 @@ export function SiteFooter() {
                 <li>
                   <Link href="/careers" className="text-zinc-300 transition-colors hover:text-white">
                     Careers
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/admin" className="text-zinc-400 transition-colors hover:text-white">
+                    Operations Console
                   </Link>
                 </li>
               </ul>

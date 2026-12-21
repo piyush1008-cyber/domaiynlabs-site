@@ -2,12 +2,28 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { ArrowRight, Layers } from "lucide-react";
+import { ArrowLeft, ArrowRight, Layers } from "lucide-react";
 import { SECURITY_LAYERS } from "@/lib/bayora-data";
 
 export function SecurityLayers() {
   const [activeIndex, setActiveIndex] = useState(0);
   const active = SECURITY_LAYERS[activeIndex];
+
+  const moveIndex = (delta: number) => {
+    setActiveIndex(
+      (prev) => (prev + delta + SECURITY_LAYERS.length) % SECURITY_LAYERS.length
+    );
+  };
+
+  const handleTabKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+      e.preventDefault();
+      moveIndex(1);
+    } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      moveIndex(-1);
+    }
+  };
 
   return (
     <section
@@ -50,7 +66,7 @@ export function SecurityLayers() {
                     style={{ width: `${diameter}%`, height: `${diameter}%` }}
                     className={`absolute rounded-full border transition-all duration-500 ${
                       isSelected
-                        ? "border-slate-300/55 shadow-[0_0_24px_rgba(148,163,184,0.12)]"
+                        ? "border-slate-300/60 shadow-[0_0_24px_rgba(148,163,184,0.14)]"
                         : "border-white/[0.06]"
                     }`}
                   />
@@ -68,7 +84,7 @@ export function SecurityLayers() {
               />
             </div>
 
-            <div className="absolute bottom-4 left-4 right-4 z-20 flex items-center justify-between border-t border-white/10 pt-3 font-mono text-[11px] text-zinc-400">
+            <div className="absolute bottom-4 left-4 right-4 z-20 flex items-center justify-between border-t border-white/10 pt-3 font-mono text-[11px] tabular-nums text-zinc-400">
               <span>
                 LAYER <strong className="text-white">{active.number}</strong> / 06
               </span>
@@ -83,6 +99,7 @@ export function SecurityLayers() {
             <div
               role="tablist"
               aria-label="Bayora security layers"
+              onKeyDown={handleTabKeyDown}
               className="divide-y divide-white/10 border-y border-white/10"
             >
               {SECURITY_LAYERS.map((layer, idx) => {
@@ -145,9 +162,27 @@ export function SecurityLayers() {
                     {active.number} / {active.name}
                   </span>
                 </div>
-                <span className="font-mono text-[11px] text-zinc-500">
-                  {activeIndex + 1} of {SECURITY_LAYERS.length}
-                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => moveIndex(-1)}
+                    aria-label="Previous security layer"
+                    className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded border border-white/12 text-zinc-400 transition-colors hover:bg-white/10 hover:text-white"
+                  >
+                    <ArrowLeft className="h-3.5 w-3.5" />
+                  </button>
+                  <span className="font-mono text-[11px] tabular-nums text-zinc-500">
+                    {activeIndex + 1} / {SECURITY_LAYERS.length}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => moveIndex(1)}
+                    aria-label="Next security layer"
+                    className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded border border-white/12 text-zinc-400 transition-colors hover:bg-white/10 hover:text-white"
+                  >
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
               </div>
 
               <h3 className="mt-3 text-xl font-semibold tracking-tight text-white">

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { SITE } from "@/lib/site-config";
-import { BLOG_POSTS } from "@/lib/blog-data";
+import { getPublishedPosts } from "@/lib/db";
 import { BlogList } from "@/components/blog-list";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Research & Blog",
@@ -14,7 +16,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const posts = await getPublishedPosts();
+
   return (
     <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
       <div className="max-w-3xl">
@@ -31,7 +35,7 @@ export default function BlogPage() {
       </div>
 
       <div className="mt-12">
-        <BlogList posts={BLOG_POSTS} />
+        <BlogList posts={posts} />
       </div>
     </section>
   );

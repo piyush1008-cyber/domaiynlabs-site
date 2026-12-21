@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowUpRight, CheckCircle2, Download, ShieldAlert, X } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Copy, Download, Printer, ShieldAlert, X } from "lucide-react";
 import {
   ILLUSTRATIVE_REPORT_JSON,
   REPORT_CHECKLIST,
   SAMPLE_ATTACK_TRACES,
 } from "@/lib/bayora-data";
+import { useSiteModals } from "./site-provider";
 
 interface SampleReportModalProps {
   open: boolean;
@@ -21,6 +22,7 @@ export function SampleReportModal({
 }: SampleReportModalProps) {
   const [stage, setStage] = useState<"before" | "after">("after");
   const [activeTraceId, setActiveTraceId] = useState(SAMPLE_ATTACK_TRACES[0].id);
+  const { showToast } = useSiteModals();
 
   useEffect(() => {
     if (!open) return;
@@ -52,11 +54,29 @@ export function SampleReportModal({
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
+    showToast("Downloaded bayora-illustrative-assessment.json");
+  };
+
+  const handleCopySummary = async () => {
+    const summary = [
+      "BAYORA AI SECURITY ASSURANCE REPORT (ILLUSTRATIVE)",
+      "Model: Enterprise AI v4.2.1",
+      "Scope: 6 Attack Vectors · LLM, RAG & Policy Boundaries",
+      "Tests executed: 12,842 | Attack categories: 06 | Critical/High open: 0 / 3",
+      "Frameworks: OWASP LLM Top 10, NIST AI RMF, EU AI Act, ISO/IEC 42001",
+      `View state: ${stage === "after" ? "After verification" : "Before assessment"}`,
+    ].join("\n");
+    try {
+      await navigator.clipboard.writeText(summary);
+      showToast("Executive summary copied to clipboard");
+    } catch {
+      showToast("Clipboard unavailable in this browser context", "info");
+    }
   };
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm print-surface"
       role="dialog"
       aria-modal="true"
       aria-labelledby="sample-report-title"
@@ -64,12 +84,12 @@ export function SampleReportModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-lg border border-black/15 bg-[#f4f4f1] p-6 text-[#111317] shadow-2xl sm:p-8">
+      <div className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-lg border border-black/15 bg-[#f4f4f1] p-6 text-[#111317] shadow-2xl sm:p-8 print-surface">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute right-4 top-4 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-black/15 text-zinc-600 transition-colors hover:bg-black/5 hover:text-black"
+          className="print-hidden absolute right-4 top-4 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-black/15 text-zinc-600 transition-colors hover:bg-black/5 hover:text-black"
         >
           <X className="h-4 w-4" />
         </button>
@@ -218,15 +238,33 @@ export function SampleReportModal({
         </div>
 
         {/* Footer Actions */}
-        <div className="mt-6 flex flex-col gap-3 border-t border-black/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
-          <button
-            type="button"
-            onClick={handleDownload}
-            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border border-black/20 bg-white px-4 py-2.5 text-sm font-medium text-[#111317] transition-colors hover:bg-zinc-100"
-          >
-            <Download className="h-4 w-4" />
-            <span>Download illustrative JSON</span>
-          </button>
+        <div className="print-hidden mt-6 flex flex-col gap-3 border-t border-black/10 pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={handleDownload}
+              className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md border border-black/20 bg-white px-3.5 py-2 text-xs font-medium text-[#111317] transition-colors hover:bg-zinc-100"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span>Export JSON</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md border border-black/20 bg-white px-3.5 py-2 text-xs font-medium text-[#111317] transition-colors hover:bg-zinc-100"
+            >
+              <Printer className="h-3.5 w-3.5" />
+              <span>Print / PDF</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleCopySummary}
+              className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md border border-black/20 bg-white px-3.5 py-2 text-xs font-medium text-[#111317] transition-colors hover:bg-zinc-100"
+            >
+              <Copy className="h-3.5 w-3.5" />
+              <span>Copy summary</span>
+            </button>
+          </div>
 
           <button
             type="button"

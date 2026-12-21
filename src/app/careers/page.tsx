@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { SITE } from "@/lib/site-config";
+import { getOpenRoles } from "@/lib/db";
 import { CareersBoard } from "@/components/careers-board";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Careers",
@@ -13,7 +16,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function CareersPage() {
+export default async function CareersPage() {
+  const roles = await getOpenRoles();
+
   return (
     <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
       <div className="max-w-3xl">
@@ -30,7 +35,7 @@ export default function CareersPage() {
       </div>
 
       <div className="mt-12">
-        <CareersBoard />
+        <CareersBoard roles={roles} />
       </div>
     </section>
   );

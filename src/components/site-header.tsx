@@ -11,14 +11,25 @@ export function SiteHeader() {
   const pathname = usePathname();
   const { openAccessModal } = useSiteModals();
   const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 12);
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -35,7 +46,7 @@ export function SiteHeader() {
 
   return (
     <header
-      className={`sticky top-0 z-40 w-full transition-colors duration-200 ${
+      className={`print-hidden sticky top-0 z-40 w-full transition-colors duration-200 ${
         scrolled
           ? "border-b border-white/12 bg-[#090a0c]/95 backdrop-blur-md"
           : "border-b border-white/8 bg-[#090a0c]/88 backdrop-blur-sm"
@@ -118,6 +129,14 @@ export function SiteHeader() {
         >
           {menuOpen ? <X className="h-4.5 w-4.5" /> : <Menu className="h-4.5 w-4.5" />}
         </button>
+      </div>
+
+      {/* Subtle 1px scroll-progress hairline */}
+      <div aria-hidden="true" className="h-px w-full bg-transparent">
+        <div
+          className="h-full bg-slate-300/65 transition-[width] duration-75 ease-out"
+          style={{ width: `${progress}%` }}
+        />
       </div>
 
       {menuOpen && (

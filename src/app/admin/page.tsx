@@ -1,0 +1,34 @@
+import type { Metadata } from "next";
+import { SITE } from "@/lib/site-config";
+import { AdminConsole } from "@/components/admin-console";
+
+export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Operations Console",
+  description: `Internal localhost operations console for ${SITE.name}.`,
+  robots: { index: false, follow: false },
+};
+
+export default function AdminPage() {
+  return (
+    <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
+      <div className="max-w-3xl">
+        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400">
+          {SITE.name} / Internal
+        </p>
+        <h1 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+          Operations Console
+        </h1>
+        <p className="mt-2 text-sm text-zinc-400">
+          Manage Bayora briefing requests, talent profiles, automated email outbox previews,
+          research articles, and career listings from one interface.
+        </p>
+      </div>
+
+      <div className="mt-10">
+        <AdminConsole />
+      </div>
+    </section>
+  );
+}

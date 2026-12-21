@@ -73,6 +73,29 @@ section[id] {
   -webkit-mask-image: radial-gradient(circle at center, black 56%, transparent 95%);
 }
 
+/* Crisp print stylesheet so "Print / Save PDF" outputs a formal report */
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111317 !important;
+  }
+
+  .print-hidden {
+    display: none !important;
+  }
+
+  .print-surface {
+    background: #ffffff !important;
+    color: #111317 !important;
+    border: none !important;
+    box-shadow: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+}
+
 /* Crisp accessible focus ring */
 :focus-visible {
   outline: 2px solid #93c5fd;
