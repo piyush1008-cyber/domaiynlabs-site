@@ -253,7 +253,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <KoalaQuickstart />
           </div>
         </div>

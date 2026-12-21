@@ -22,7 +22,7 @@ export function KoalaQuickstart() {
   };
 
   return (
-    <div className="rounded-sm bg-[#0f0f11] text-zinc-100">
+    <div className="w-full min-w-0 max-w-full overflow-hidden rounded-sm bg-[#0f0f11] text-zinc-100">
       <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
         <span className="text-[12px] text-[#9c9ca5]">Terminal</span>
         <button
@@ -44,7 +44,7 @@ export function KoalaQuickstart() {
           )}
         </button>
       </div>
-      <pre className="overflow-x-auto px-5 py-6 font-mono text-[13px] leading-[1.7] text-zinc-100">
+      <pre className="w-full max-w-full overflow-x-auto px-5 py-6 font-mono text-[13px] leading-[1.7] text-zinc-100">
         <code>{COMMAND}</code>
       </pre>
       <p className="border-t border-white/10 px-5 py-3 text-[12px] text-[#7c7c85]">
