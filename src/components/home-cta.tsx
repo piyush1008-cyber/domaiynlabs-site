@@ -10,24 +10,26 @@ export function RequestBriefingButton({
   className = "",
 }: {
   label?: string;
-  variant?: "primary" | "secondary" | "dark";
+  variant?: "primary" | "secondary" | "dark" | "gold";
   scope?: string;
   className?: string;
 }) {
   const { openAccessModal } = useSiteModals();
 
   const styles =
-    variant === "primary"
-      ? "bg-white text-[#0a0a0b] hover:bg-zinc-200 border border-white"
+    variant === "gold"
+      ? "bg-[#e6cf98] text-[#002b19] hover:bg-[#f0dfb4] border border-[#e6cf98]"
+      : variant === "primary"
+      ? "bg-[#006039] text-white hover:bg-[#004d2e] border border-[#006039]"
       : variant === "dark"
-      ? "bg-[#111112] text-white hover:bg-zinc-800 border border-[#111112]"
-      : "bg-transparent text-white hover:bg-white/8 border border-white/25";
+      ? "bg-[#1d1d1f] text-white hover:bg-black border border-[#1d1d1f]"
+      : "bg-transparent text-white hover:bg-white/10 border border-white/30";
 
   return (
     <button
       type="button"
       onClick={() => openAccessModal(scope)}
-      className={`group inline-flex cursor-pointer items-center justify-center gap-2 rounded-sm px-5 py-2.5 text-[14px] font-medium transition-colors ${styles} ${className}`}
+      className={`group inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[13.5px] font-medium transition-colors ${styles} ${className}`}
     >
       <span>{label}</span>
       <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -40,20 +42,22 @@ export function ExploreReportButton({
   variant = "light",
 }: {
   label?: string;
-  variant?: "light" | "dark";
+  variant?: "light" | "dark" | "gold-outline";
 }) {
   const { openSampleReport } = useSiteModals();
 
   const styles =
-    variant === "light"
-      ? "border border-[#111112]/25 bg-transparent text-[#111112] hover:bg-[#111112] hover:text-white"
-      : "border border-white/25 bg-transparent text-white hover:bg-white/10";
+    variant === "gold-outline"
+      ? "border border-[#e6cf98]/50 bg-transparent text-[#f0dfb4] hover:bg-[#e6cf98]/15"
+      : variant === "light"
+      ? "border border-black/15 bg-white text-[#1d1d1f] hover:border-[#006039] hover:text-[#006039]"
+      : "border border-white/30 bg-transparent text-white hover:bg-white/10";
 
   return (
     <button
       type="button"
       onClick={openSampleReport}
-      className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-sm px-5 py-2.5 text-[14px] font-medium transition-colors ${styles}`}
+      className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[13.5px] font-medium transition-colors ${styles}`}
     >
       <FileText className="h-4 w-4" />
       <span>{label}</span>

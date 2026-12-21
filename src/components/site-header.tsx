@@ -21,7 +21,7 @@ export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 18);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -43,21 +43,23 @@ export function SiteHeader() {
   return (
     <header
       className={`print-hidden fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
-        scrolled || pathname !== "/"
-          ? "border-b border-white/10 bg-[#030304]/85 backdrop-blur-xl"
-          : "border-b border-transparent bg-transparent"
+        scrolled
+          ? "border-b border-black/8 bg-white/88 backdrop-blur-xl"
+          : "border-b border-transparent bg-white/75 backdrop-blur-md"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between px-6 sm:px-10">
         <Link
           href="/"
-          className="inline-flex items-center gap-2.5 text-[14.5px] font-semibold tracking-[-0.02em] text-white transition-opacity hover:opacity-80"
+          className="inline-flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.02em] text-[#1d1d1f] transition-opacity hover:opacity-75"
           aria-label="DomAiynLabs home"
         >
           <span
             aria-hidden="true"
-            className="h-2 w-2 rounded-full bg-[#c8b07a]"
-          />
+            className="flex h-6 w-6 items-center justify-center rounded-full bg-[#006039] text-[10px] font-bold text-[#e6cf98]"
+          >
+            D
+          </span>
           <span>DomAiynLabs</span>
         </Link>
 
@@ -69,10 +71,10 @@ export function SiteHeader() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-[13px] tracking-wide transition-colors ${
+                className={`text-[13px] tracking-tight transition-colors ${
                   isActive
-                    ? "font-medium text-white"
-                    : "text-zinc-400 hover:text-white"
+                    ? "font-semibold text-[#006039]"
+                    : "text-[#6e6e73] hover:text-[#1d1d1f]"
                 }`}
               >
                 {item.label}
@@ -84,7 +86,7 @@ export function SiteHeader() {
         <button
           type="button"
           onClick={() => openAccessModal()}
-          className="hidden cursor-pointer rounded-full bg-white px-4 py-1.5 text-[12.5px] font-medium text-[#050506] transition-colors hover:bg-zinc-200 md:inline-flex"
+          className="hidden cursor-pointer rounded-full bg-[#006039] px-4 py-1.5 text-[12.5px] font-medium text-white transition-colors hover:bg-[#004d2e] md:inline-flex"
         >
           Request Shield
         </button>
@@ -94,21 +96,21 @@ export function SiteHeader() {
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-label={menuOpen ? "Close menu" : "Open menu"}
           aria-expanded={menuOpen}
-          className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-zinc-200 transition-colors hover:bg-white/10 md:hidden"
+          className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-[#1d1d1f] transition-colors hover:bg-black/5 md:hidden"
         >
           {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
       {menuOpen && (
-        <div className="border-t border-white/10 bg-[#030304]/98 px-6 pb-8 pt-4 backdrop-blur-xl md:hidden">
-          <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-white/8">
+        <div className="border-t border-black/10 bg-white px-6 pb-8 pt-4 shadow-lg md:hidden">
+          <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-black/8">
             {NAV_ITEMS.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                className="py-3.5 text-[15px] text-zinc-200"
+                className="py-3.5 text-[15px] text-[#1d1d1f]"
               >
                 {item.label}
               </Link>
@@ -120,7 +122,7 @@ export function SiteHeader() {
               setMenuOpen(false);
               openAccessModal();
             }}
-            className="mt-6 w-full cursor-pointer rounded-full bg-white px-4 py-3 text-sm font-medium text-[#050506]"
+            className="mt-6 w-full cursor-pointer rounded-full bg-[#006039] px-4 py-3 text-sm font-medium text-white"
           >
             Request Shield
           </button>

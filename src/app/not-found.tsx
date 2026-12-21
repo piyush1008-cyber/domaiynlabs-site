@@ -3,7 +3,8 @@ import { ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <section className="mx-auto flex min-h-[65vh] max-w-3xl flex-col items-start justify-center px-5 pb-24 pt-28 sm:px-8">
+    <div className="bg-gradient-to-b from-[#042116] to-[#02120c] text-zinc-100">
+      <section className="mx-auto flex min-h-[65vh] max-w-3xl flex-col items-start justify-center px-5 pb-24 pt-28 sm:px-8">
       <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500">
         Error / 404
       </p>
@@ -29,6 +30,7 @@ export default function NotFound() {
           <span>Research &amp; Blog</span>
         </Link>
       </div>
-    </section>
+      </section>
+    </div>
   );
 }

@@ -10,7 +10,8 @@ export const metadata: Metadata = {
 
 export default function SecurityPage() {
   return (
-    <article className="mx-auto max-w-3xl px-5 pb-24 pt-28 sm:px-8 sm:pt-32">
+    <div className="bg-gradient-to-b from-[#042116] to-[#02120c] text-zinc-100">
+      <article className="mx-auto max-w-3xl px-5 pb-24 pt-28 sm:px-8 sm:pt-32">
       <p className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400">
         <ShieldCheck className="h-3.5 w-3.5" />
         <span>Governance / Security</span>
@@ -57,6 +58,7 @@ export default function SecurityPage() {
           </p>
         </section>
       </div>
-    </article>
+      </article>
+    </div>
   );
 }

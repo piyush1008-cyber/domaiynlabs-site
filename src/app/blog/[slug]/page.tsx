@@ -41,7 +41,8 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   return (
-    <article className="mx-auto max-w-3xl px-5 pb-24 pt-28 sm:px-8 sm:pt-32">
+    <div className="bg-gradient-to-b from-[#042116] to-[#02120c] text-zinc-100">
+      <article className="mx-auto max-w-3xl px-5 pb-24 pt-28 sm:px-8 sm:pt-32">
       <Link
         href="/blog"
         className="inline-flex items-center gap-1.5 text-sm text-zinc-400 transition-colors hover:text-white"
@@ -86,8 +87,9 @@ export default async function BlogPostPage({
             Schedule an executive briefing on Bayora AI assurance.
           </p>
         </div>
-        <RequestBriefingButton label="Request briefing" variant="primary" />
+        <RequestBriefingButton label="Request briefing" variant="gold" />
       </div>
-    </article>
+      </article>
+    </div>
   );
 }
