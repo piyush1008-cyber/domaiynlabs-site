@@ -80,22 +80,23 @@ export function AttackSimulator() {
   return (
     <section
       id="simulator"
-      className="relative overflow-hidden border-y border-black/8 bg-white py-24 sm:py-32"
+      className="relative overflow-hidden border-y border-black/8 bg-[#f7f4ee] py-24 sm:py-32"
       aria-labelledby="simulator-heading"
     >
-      <div className="mx-auto max-w-[1280px] px-6 sm:px-10">
+      <div className="mx-auto max-w-[1320px] px-6 sm:px-12">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-[#a37e2c]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#9c7a3a]">
               Interactive Defense Lab
             </p>
             <h2
               id="simulator-heading"
-              className="mt-3 text-[clamp(2rem,4vw,3.4rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-[#1d1d1f]"
+              className="mt-3 text-[clamp(2rem,4vw,3.4rem)] font-medium leading-[1.06] tracking-[-0.03em] text-[#161411]"
             >
-              Launch a real attack. Watch what survives.
+              Launch a real attack.{" "}
+              <span className="font-serif italic text-[#006039]">Watch what survives.</span>
             </h2>
-            <p className="mt-4 max-w-xl text-[15.5px] leading-relaxed text-[#6e6e73]">
+            <p className="mt-4 max-w-xl text-[15.5px] leading-relaxed text-[#57534e]">
               Select a foreign threat below, switch the shield on or off, and fire the
               payload across the live circuit.
             </p>
@@ -104,7 +105,7 @@ export function AttackSimulator() {
           <div
             role="group"
             aria-label="Shield toggle"
-            className="inline-flex w-fit rounded-full border border-black/10 bg-[#f5f5f7] p-1"
+            className="inline-flex w-fit rounded-full border border-black/10 bg-[#ece7dc] p-1"
           >
             <button
               type="button"
@@ -115,8 +116,8 @@ export function AttackSimulator() {
               }}
               className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all ${
                 !shieldEnabled
-                  ? "bg-[#c81e1e] text-white shadow-sm"
-                  : "text-[#6e6e73] hover:text-[#1d1d1f]"
+                  ? "bg-[#b91c1c] text-white shadow-sm"
+                  : "text-[#57534e] hover:text-[#161411]"
               }`}
             >
               <ShieldOff className="h-3.5 w-3.5" />
@@ -131,8 +132,8 @@ export function AttackSimulator() {
               }}
               className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-4 py-2 text-xs font-semibold transition-all ${
                 shieldEnabled
-                  ? "bg-[#006039] text-white shadow-sm"
-                  : "text-[#6e6e73] hover:text-[#1d1d1f]"
+                  ? "bg-[#006039] text-[#f7f4ee] shadow-sm"
+                  : "text-[#57534e] hover:text-[#161411]"
               }`}
             >
               <ShieldCheck className="h-3.5 w-3.5" />
@@ -155,11 +156,11 @@ export function AttackSimulator() {
                 }}
                 className={`cursor-pointer rounded-full border px-4 py-2 text-[13px] font-medium transition-all ${
                   active
-                    ? "border-[#a37e2c] bg-[#a37e2c]/12 text-[#1d1d1f]"
-                    : "border-black/10 bg-[#f5f5f7] text-[#6e6e73] hover:border-black/25 hover:text-[#1d1d1f]"
+                    ? "border-[#9c7a3a] bg-[#9c7a3a]/14 text-[#161411]"
+                    : "border-black/10 bg-[#fbf9f5] text-[#57534e] hover:border-black/25 hover:text-[#161411]"
                 }`}
               >
-                <span className="mr-2 font-mono text-[10px] text-[#a37e2c]">
+                <span className="mr-2 font-mono text-[10px] text-[#9c7a3a]">
                   {item.shortTag}
                 </span>
                 {item.label}
@@ -168,22 +169,22 @@ export function AttackSimulator() {
           })}
         </div>
 
-        {/* Sculpted Apple Porcelain Simulator Chassis */}
+        {/* Sculpted Warm Silk Luxury Simulator Chassis */}
         <div
           className={`mt-8 overflow-hidden rounded-3xl border transition-all duration-500 ${
             breached
-              ? "border-[#c81e1e]/40 bg-[#fdf2f2]"
+              ? "border-[#b91c1c]/35 bg-[#fbf2f2]"
               : blocked
-              ? "border-[#006039]/35 bg-[#f2f8f5]"
-              : "border-black/10 bg-[#f5f5f7]"
+              ? "border-[#006039]/30 bg-[#f0f6f3]"
+              : "border-black/10 bg-[#efeae0]"
           }`}
         >
-          <div className="flex flex-col justify-between gap-4 border-b border-black/8 bg-white/75 px-6 py-4 sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-4 border-b border-black/8 bg-[#fbf9f5]/85 px-6 py-4 sm:flex-row sm:items-center">
             <div className="min-w-0">
-              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#6e6e73]">
+              <p className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#57534e]">
                 Vector · {scenario.vector}
               </p>
-              <p className="mt-1 truncate font-mono text-xs text-[#9b1c1c]">
+              <p className="mt-1 truncate font-mono text-xs text-[#991b1b]">
                 {scenario.payload}
               </p>
             </div>
@@ -192,7 +193,7 @@ export function AttackSimulator() {
                 <button
                   type="button"
                   onClick={reset}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-black/15 bg-white px-4 py-2 text-xs font-medium text-[#1d1d1f] transition-colors hover:border-[#1d1d1f]"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-black/15 bg-[#fbf9f5] px-4 py-2 text-xs font-medium text-[#161411] transition-colors hover:border-[#161411]"
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
                   <span>Reset</span>
@@ -202,10 +203,10 @@ export function AttackSimulator() {
                 type="button"
                 onClick={launchAttack}
                 disabled={phase === "flying"}
-                className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold text-white shadow-sm transition-all disabled:opacity-60 ${
+                className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold text-[#f7f4ee] shadow-sm transition-all disabled:opacity-60 ${
                   shieldEnabled
                     ? "bg-[#006039] hover:bg-[#004d2e]"
-                    : "bg-[#c81e1e] hover:bg-[#a61717]"
+                    : "bg-[#b91c1c] hover:bg-[#991b1b]"
                 }`}
               >
                 <Play className="h-3.5 w-3.5 fill-current" />
@@ -266,10 +267,10 @@ export function AttackSimulator() {
 
             <div className="relative z-10 flex items-center justify-between">
               <div className="flex flex-col items-center text-center">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#c81e1e]/35 bg-white text-[#c81e1e] shadow-sm sm:h-16 sm:w-16">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#b91c1c]/35 bg-[#fbf9f5] text-[#b91c1c] shadow-sm sm:h-16 sm:w-16">
                   <AlertTriangle className="h-6 w-6" />
                 </div>
-                <span className="mt-3 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-[#1d1d1f]">
+                <span className="mt-3 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-[#161411]">
                   Foreign Input
                 </span>
               </div>
@@ -280,8 +281,8 @@ export function AttackSimulator() {
                     shieldEnabled
                       ? blocked
                         ? "border-[#006039] bg-[#006039] text-[#e6cf98] shadow-[0_12px_32px_rgba(0,96,57,0.35)]"
-                        : "border-[#006039]/70 bg-white text-[#006039]"
-                      : "border-dashed border-black/25 bg-white/70 text-[#6e6e73]"
+                        : "border-[#006039]/70 bg-[#fbf9f5] text-[#006039]"
+                      : "border-dashed border-black/25 bg-[#fbf9f5]/70 text-[#57534e]"
                   }`}
                 >
                   {shieldEnabled ? (
@@ -290,10 +291,10 @@ export function AttackSimulator() {
                     <ShieldOff className="h-7 w-7" />
                   )}
                 </div>
-                <span className="mt-3 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#1d1d1f]">
+                <span className="mt-3 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#161411]">
                   {shieldEnabled ? scenario.savedBy : "No Shield"}
                 </span>
-                <span className="hidden font-mono text-[9px] text-[#6e6e73] sm:block">
+                <span className="hidden font-mono text-[9px] text-[#57534e] sm:block">
                   {shieldEnabled ? scenario.shieldLayer : "Bypassed"}
                 </span>
               </div>
@@ -302,15 +303,15 @@ export function AttackSimulator() {
                 <div
                   className={`flex h-14 w-14 items-center justify-center rounded-full border-2 font-mono text-xs font-semibold shadow-sm transition-all duration-300 sm:h-16 sm:w-16 ${
                     breached
-                      ? "attack-tremor border-[#c81e1e] bg-[#c81e1e] text-white"
+                      ? "attack-tremor border-[#b91c1c] bg-[#b91c1c] text-white"
                       : blocked
-                      ? "border-[#a37e2c] bg-[#003d24] text-[#e6cf98]"
-                      : "border-black/20 bg-[#1d1d1f] text-white"
+                      ? "border-[#9c7a3a] bg-[#003d24] text-[#e6cf98]"
+                      : "border-black/20 bg-[#161411] text-[#f7f4ee]"
                   }`}
                 >
                   AI
                 </div>
-                <span className="mt-3 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-[#1d1d1f]">
+                <span className="mt-3 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-[#161411]">
                   {breached ? "Compromised" : blocked ? "Protected" : "Your Model"}
                 </span>
               </div>
@@ -318,7 +319,7 @@ export function AttackSimulator() {
           </div>
 
           {/* Outcome & Trace Footer */}
-          <div className="grid gap-6 border-t border-black/8 bg-white p-6 lg:grid-cols-12">
+          <div className="grid gap-6 border-t border-black/8 bg-[#fbf9f5] p-6 lg:grid-cols-12">
             <div className="lg:col-span-6">
               <div className="flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#6e6e73]">
                 <Terminal className="h-3.5 w-3.5" />
@@ -390,12 +391,12 @@ export function AttackSimulator() {
                 </div>
               ) : (
                 <div>
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#a37e2c]">
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9c7a3a]">
                     Why this matters
                   </p>
-                  <p className="mt-2 text-sm leading-relaxed text-[#6e6e73]">
-                    Flip between <strong className="text-[#1d1d1f]">Shield OFF</strong> and{" "}
-                    <strong className="text-[#1d1d1f]">Koala + Bayora ON</strong> to see how
+                  <p className="mt-2 text-sm leading-relaxed text-[#57534e]">
+                    Flip between <strong className="text-[#161411]">Shield OFF</strong> and{" "}
+                    <strong className="text-[#161411]">Koala + Bayora ON</strong> to see how
                     the exact same foreign payload behaves in production.
                   </p>
                 </div>

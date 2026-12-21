@@ -39,21 +39,21 @@ export function LayerInspectorDrawer({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <aside className="relative flex h-full w-full max-w-md flex-col overflow-y-auto border-l border-black/10 bg-white p-7 text-[#1d1d1f] shadow-2xl sm:p-9">
+      <aside className="relative flex h-full w-full max-w-md flex-col overflow-y-auto border-l border-black/10 bg-[#f7f4ee] p-7 text-[#161411] shadow-2xl sm:p-9">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close component detail"
-          className="absolute right-5 top-5 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-black/12 text-[#6e6e73] transition-colors hover:border-[#1d1d1f] hover:text-[#1d1d1f]"
+          className="absolute right-5 top-5 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-black/12 text-[#57534e] transition-colors hover:border-[#161411] hover:text-[#161411]"
         >
           <X className="h-4 w-4" />
         </button>
 
-        <div className="flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[#6e6e73]">
+        <div className="flex items-center gap-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-[#57534e]">
           <span
             className="h-2 w-2 rounded-full"
             style={{
-              backgroundColor: component.brand === "Koala" ? "#006039" : "#a37e2c",
+              backgroundColor: component.brand === "Koala" ? "#006039" : "#9c7a3a",
             }}
           />
           <span>
@@ -63,15 +63,15 @@ export function LayerInspectorDrawer({
 
         <h2
           id="inspector-title"
-          className="mt-3 text-3xl font-semibold tracking-[-0.025em] text-[#1d1d1f]"
+          className="mt-3 text-3xl font-medium tracking-[-0.025em] text-[#161411]"
         >
           {component.name}
         </h2>
-        <p className="mt-1 font-serif text-xl italic text-[#a37e2c]">
+        <p className="mt-1 font-serif text-xl italic text-[#9c7a3a]">
           {component.subtitle}
         </p>
 
-        <p className="mt-6 text-[15px] leading-relaxed text-[#424245]">
+        <p className="mt-6 text-[15px] leading-relaxed text-[#44403c]">
           {component.role}
         </p>
 
