@@ -1,11 +1,18 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
+import { logAuditEvent } from "@/lib/audit-log";
 import { mutateStore, type LeadRecord } from "@/lib/db";
 import {
   buildEnterpriseEmails,
   buildTalentEmails,
   type EmailRecord,
 } from "@/lib/email-templates";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import {
+  readJsonWithLimit,
+  stripHeaderCrlf,
+  verifySameOrigin,
+} from "@/lib/security-utils";
 import { SITE } from "@/lib/site-config";
 
 interface AccessPayload {
@@ -42,10 +49,10 @@ async function deliverEmail(
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        from: draft.from,
-        to: [draft.to],
-        reply_to: draft.replyTo,
-        subject: draft.subject,
+        from: stripHeaderCrlf(draft.from),
+        to: [stripHeaderCrlf(draft.to)],
+        reply_to: draft.replyTo ? stripHeaderCrlf(draft.replyTo) : undefined,
+        subject: stripHeaderCrlf(draft.subject),
         text: draft.textBody,
         html: draft.htmlBody,
       }),
@@ -71,20 +78,46 @@ async function deliverEmail(
 }
 
 export async function POST(req: Request) {
-  let body: AccessPayload;
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: "Invalid JSON payload." }, { status: 400 });
+  const ip = getClientIp(req);
+
+  const csrfError = verifySameOrigin(req);
+  if (csrfError) {
+    await logAuditEvent({ event: "csrf_blocked", ip, target: "/api/access" });
+    return csrfError;
   }
+
+  const rate = checkRateLimit({
+    key: `access:${ip}`,
+    limit: 5,
+    windowMs: 10 * 60_000,
+  });
+  if (!rate.allowed) {
+    await logAuditEvent({
+      event: "rate_limit_triggered",
+      ip,
+      target: "/api/access",
+    });
+    return NextResponse.json(
+      { error: "Too many submissions. Please try again later." },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rate.retryAfterSec) },
+      }
+    );
+  }
+
+  const parsed = await readJsonWithLimit<AccessPayload>(req, 16 * 1024);
+  if (!parsed.ok) return parsed.response;
+  const body = parsed.data;
 
   // Silently accept & discard honeypot bot submissions
   if (body.website && body.website.trim().length > 0) {
+    await logAuditEvent({ event: "honeypot_blocked", ip, target: "/api/access" });
     return NextResponse.json({ ok: true, referenceId: "REQ-IGNORED" }, { status: 201 });
   }
 
-  const name = (body.name ?? "").trim();
-  const email = (body.email ?? "").trim();
+  const name = stripHeaderCrlf(body.name ?? "");
+  const email = stripHeaderCrlf(body.email ?? "");
   const isTalent = body.type === "talent_network";
 
   if (name.length < 2 || name.length > 100) {
@@ -97,11 +130,11 @@ export async function POST(req: Request) {
     );
   }
 
-  const company = (body.company ?? "").trim();
-  const modelType = (body.modelType ?? "LLM / RAG application").trim();
+  const company = stripHeaderCrlf(body.company ?? "");
+  const modelType = stripHeaderCrlf(body.modelType ?? "LLM / RAG application");
   const scope = (body.scope ?? "").trim();
-  const roleInterest = (body.roleInterest ?? "AI Security Research").trim();
-  const portfolio = (body.portfolio ?? "").trim();
+  const roleInterest = stripHeaderCrlf(body.roleInterest ?? "AI Security Research");
+  const portfolio = stripHeaderCrlf(body.portfolio ?? "");
 
   if (!isTalent) {
     if (company.length < 2 || company.length > 150) {
@@ -173,6 +206,13 @@ export async function POST(req: Request) {
   await mutateStore((store) => {
     store.leads.unshift(lead);
     store.emails.unshift(prospectRecord, ownerRecord);
+  });
+
+  await logAuditEvent({
+    event: isTalent ? "talent_profile_created" : "access_request_created",
+    ip,
+    target: referenceId,
+    detail: isTalent ? roleInterest : modelType,
   });
 
   const emailMode =

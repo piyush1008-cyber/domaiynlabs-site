@@ -27,3 +27,17 @@ Open:
 * Careers & Talent Network: `http://localhost:3000/careers`
 * Research & Blog: `http://localhost:3000/blog`
 * Operations Console & Email Outbox: `http://localhost:3000/admin`
+* Security Contact (RFC 9116): `http://localhost:3000/.well-known/security.txt`
+
+## Security Hardening Included
+
+* Strict HTTP headers in `next.config.ts`: CSP, HSTS, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, COOP, CORP, and `poweredByHeader: false`.
+* Signed `HttpOnly; SameSite=Lax` HMAC-SHA256 session authentication (`/api/admin/session`) with `crypto.timingSafeEqual` and a Sign-In gate in `/admin` whenever `ADMIN_ACCESS_TOKEN` is set.
+* CSRF `Origin` validation, sliding-window IP rate limiting (`429` + `Retry-After`), request body byte-size limits (`413`), honeypot anti-spam, and CRLF email-header sanitization.
+* Append-only hashed-IP audit log (`data/audit.log`, visible in `/admin` → **Audit Log**).
+* `public/.well-known/security.txt` (RFC 9116) and GitHub Actions security/audit workflow (`.github/workflows/security.yml`).
+
+### External Production Checklist (Before Going Public)
+1. Configure DNS records on `domaiynlabs.com`: **SPF**, **DKIM**, and **DMARC (`p=reject`)**.
+2. Set `ADMIN_ACCESS_TOKEN`, `SESSION_SECRET`, `RESEND_API_KEY`, and `OWNER_EMAIL` in host environment variables.
+3. Migrate `data/store.json` to an encrypted managed database (PostgreSQL / Supabase or Firestore) for multi-instance production.

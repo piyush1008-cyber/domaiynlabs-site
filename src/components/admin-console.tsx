@@ -5,6 +5,8 @@ import Link from "next/link";
 import {
   Briefcase,
   FileText,
+  Lock,
+  LogOut,
   Mail,
   Plus,
   RefreshCw,
@@ -12,6 +14,7 @@ import {
   Trash2,
   Users,
 } from "lucide-react";
+import type { AuditEntry } from "@/lib/audit-log";
 import type { BlogPost } from "@/lib/blog-data";
 import type { CareerRole } from "@/lib/careers-data";
 import type { LeadRecord, LeadStatus } from "@/lib/db";
@@ -28,14 +31,16 @@ interface OverviewResponse {
     publishedPosts: number;
     openRoles: number;
     liveEmailEnabled: boolean;
+    authConfigured: boolean;
   };
   leads: LeadRecord[];
   emails: EmailRecord[];
   posts: BlogPost[];
   roles: CareerRole[];
+  auditEvents: AuditEntry[];
 }
 
-type AdminTab = "briefings" | "talent" | "emails" | "blog" | "careers";
+type AdminTab = "briefings" | "talent" | "emails" | "blog" | "careers" | "audit";
 
 const STATUS_OPTIONS: LeadStatus[] = [
   "New",
@@ -66,6 +71,9 @@ export function AdminConsole() {
   const { showToast } = useSiteModals();
   const [data, setData] = useState<OverviewResponse | null>(null);
   const [loading, setLoading] = useState(true);
+  const [authRequired, setAuthRequired] = useState(false);
+  const [tokenInput, setTokenInput] = useState("");
+  const [signingIn, setSigningIn] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [tab, setTab] = useState<AdminTab>("briefings");
   const [selectedEmailId, setSelectedEmailId] = useState<string | null>(null);
@@ -91,10 +99,16 @@ export function AdminConsole() {
     setError(null);
     try {
       const res = await fetch("/api/admin/overview", { cache: "no-store" });
+      if (res.status === 401) {
+        setAuthRequired(true);
+        setData(null);
+        return;
+      }
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
         throw new Error(body.error || `HTTP ${res.status}`);
       }
+      setAuthRequired(false);
       const json = (await res.json()) as OverviewResponse;
       setData(json);
       setSelectedEmailId((prev) => prev || json.emails[0]?.id || null);
@@ -214,37 +228,134 @@ export function AdminConsole() {
     }
   };
 
+  const handleSignIn = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSigningIn(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/admin/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token: tokenInput }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setError(json.error || "Sign-in failed.");
+      } else {
+        setTokenInput("");
+        setAuthRequired(false);
+        showToast("Signed in to Operations Console");
+        await loadData();
+      }
+    } finally {
+      setSigningIn(false);
+    }
+  };
+
+  const handleSignOut = async () => {
+    await fetch("/api/admin/session", { method: "DELETE" });
+    showToast("Signed out");
+    await loadData();
+  };
+
   const briefings = data?.leads.filter((l) => l.type === "enterprise_access") ?? [];
   const talent = data?.leads.filter((l) => l.type === "talent_network") ?? [];
   const emails = data?.emails ?? [];
+  const auditEvents = data?.auditEvents ?? [];
   const activeEmail = emails.find((e) => e.id === selectedEmailId) ?? emails[0] ?? null;
+
+  if (authRequired) {
+    return (
+      <div className="mx-auto max-w-md rounded-sm border border-white/12 bg-[#0f0f11] p-8">
+        <div className="flex items-center gap-2 text-zinc-400">
+          <Lock className="h-4 w-4" />
+          <span className="font-mono text-[11px] uppercase tracking-widest">
+            Protected Console
+          </span>
+        </div>
+        <h2 className="mt-3 text-2xl font-medium tracking-tight text-white">
+          Sign in required
+        </h2>
+        <p className="mt-2 text-sm text-[#9c9ca5]">
+          Enter your configured <code className="font-mono text-zinc-300">ADMIN_ACCESS_TOKEN</code>{" "}
+          to establish a signed <code className="font-mono text-zinc-300">HttpOnly</code> session.
+        </p>
+        <form onSubmit={handleSignIn} className="mt-6 space-y-4">
+          <div>
+            <label htmlFor="admin-token-input" className="block text-xs font-medium text-zinc-300">
+              Access token
+            </label>
+            <input
+              id="admin-token-input"
+              type="password"
+              required
+              autoComplete="current-password"
+              value={tokenInput}
+              onChange={(e) => setTokenInput(e.target.value)}
+              placeholder="Enter admin token"
+              className="mt-1.5 h-10 w-full rounded-sm border border-white/15 bg-[#0a0a0b] px-3 text-sm text-white placeholder:text-zinc-500 focus:border-slate-400 focus:outline-none"
+            />
+          </div>
+          {error && <p className="text-xs text-rose-300">{error}</p>}
+          <button
+            type="submit"
+            disabled={signingIn}
+            className="w-full cursor-pointer rounded-sm bg-white px-4 py-2.5 text-sm font-medium text-[#0a0a0b] transition-colors hover:bg-zinc-200 disabled:opacity-60"
+          >
+            {signingIn ? "Verifying..." : "Sign in"}
+          </button>
+        </form>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-8">
       {/* Environment Notice */}
-      <div className="flex flex-col justify-between gap-4 rounded-lg border border-white/12 bg-[#0f1115] px-5 py-4 sm:flex-row sm:items-center">
+      <div className="flex flex-col justify-between gap-4 rounded-sm border border-white/12 bg-[#0f0f11] px-5 py-4 sm:flex-row sm:items-center">
         <div className="flex items-start gap-3">
           <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-slate-300" />
           <div className="text-xs leading-relaxed text-zinc-400">
-            <strong className="text-zinc-200">Local Operations Console</strong> — Connected to{" "}
-            <code className="font-mono text-zinc-300">data/store.json</code>. Email automation:{" "}
+            <strong className="text-zinc-200">
+              {data?.summary.authConfigured
+                ? "Protected Session Active"
+                : "Localhost Dev Mode (Open)"}
+            </strong>{" "}
+            — Store: <code className="font-mono text-zinc-300">data/store.json</code> · Email:{" "}
             <strong className="text-zinc-200">
               {data?.summary.liveEmailEnabled
                 ? "Live via Resend API"
-                : "Local Email Outbox Simulator"}
-            </strong>{" "}
-            (set <code className="font-mono">RESEND_API_KEY</code> in <code className="font-mono">.env.local</code> for live SMTP delivery).
+                : "Local Outbox Simulator"}
+            </strong>
+            {!data?.summary.authConfigured && (
+              <>
+                {" "}· Set <code className="font-mono">ADMIN_ACCESS_TOKEN</code> in{" "}
+                <code className="font-mono">.env.local</code> to enforce login.
+              </>
+            )}
           </div>
         </div>
-        <button
-          type="button"
-          onClick={loadData}
-          disabled={loading}
-          className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-white/20 px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors hover:bg-white/10 disabled:opacity-60"
-        >
-          <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
-          <span>Refresh</span>
-        </button>
+        <div className="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={loadData}
+            disabled={loading}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-white/20 px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors hover:bg-white/10 disabled:opacity-60"
+          >
+            <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
+            <span>Refresh</span>
+          </button>
+          {data?.summary.authConfigured && (
+            <button
+              type="button"
+              onClick={handleSignOut}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-white/20 px-3 py-1.5 text-xs font-medium text-zinc-200 transition-colors hover:bg-white/10"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              <span>Sign out</span>
+            </button>
+          )}
+        </div>
       </div>
 
       {/* KPI Strip */}
@@ -286,6 +397,7 @@ export function AdminConsole() {
             { id: "emails", label: `Email Outbox (${emails.length})` },
             { id: "blog", label: `Blog CMS (${data?.posts.length ?? 0})` },
             { id: "careers", label: `Careers CMS (${data?.roles.length ?? 0})` },
+            { id: "audit", label: `Audit Log (${auditEvents.length})` },
           ] as { id: AdminTab; label: string }[]
         ).map((item) => (
           <button
@@ -763,6 +875,48 @@ export function AdminConsole() {
               </div>
             )}
           </div>
+        </div>
+      )}
+
+      {/* TAB: SECURITY AUDIT LOG */}
+      {tab === "audit" && (
+        <div className="overflow-hidden rounded-sm border border-white/12 bg-[#0f0f11]">
+          {auditEvents.length === 0 ? (
+            <div className="p-10 text-center">
+              <p className="text-sm font-medium text-white">No security events logged yet.</p>
+              <p className="mt-1.5 text-xs text-zinc-400">
+                Submissions, rate-limit events, honeypot blocks, sign-ins, and CMS changes are
+                recorded in <code className="font-mono">data/audit.log</code> with hashed IPs.
+              </p>
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[640px] border-collapse text-left text-xs">
+                <thead>
+                  <tr className="border-b border-white/10 font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+                    <th className="px-5 py-3 font-medium">Timestamp</th>
+                    <th className="px-4 py-3 font-medium">Event</th>
+                    <th className="px-4 py-3 font-medium">Target</th>
+                    <th className="px-4 py-3 font-medium">IP Hash</th>
+                    <th className="px-5 py-3 font-medium">Detail</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-white/8 font-mono">
+                  {auditEvents.map((ev, i) => (
+                    <tr key={`${ev.ts}-${i}`} className="hover:bg-white/[0.02]">
+                      <td className="px-5 py-3 text-zinc-400">
+                        {new Date(ev.ts).toLocaleString()}
+                      </td>
+                      <td className="px-4 py-3 text-white">{ev.event}</td>
+                      <td className="px-4 py-3 text-zinc-300">{ev.target || "—"}</td>
+                      <td className="px-4 py-3 text-zinc-500">{ev.ipHash}</td>
+                      <td className="px-5 py-3 text-zinc-400">{ev.detail || "—"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
       )}
     </div>

@@ -1,8 +1,11 @@
 import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { verifyAdminRequest } from "@/lib/admin-auth";
+import { logAuditEvent } from "@/lib/audit-log";
 import { mutateStore, readStore } from "@/lib/db";
 import type { CareerRole } from "@/lib/careers-data";
+import { getClientIp } from "@/lib/rate-limit";
+import { readJsonWithLimit, verifySameOrigin } from "@/lib/security-utils";
 
 export async function GET() {
   const store = await readStore();
@@ -10,15 +13,15 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  const csrfError = verifySameOrigin(req);
+  if (csrfError) return csrfError;
+
   const denied = verifyAdminRequest(req);
   if (denied) return denied;
 
-  let body: Partial<CareerRole>;
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: "Invalid JSON payload." }, { status: 400 });
-  }
+  const parsed = await readJsonWithLimit<Partial<CareerRole>>(req, 16 * 1024);
+  if (!parsed.ok) return parsed.response;
+  const body = parsed.data;
 
   const title = (body.title ?? "").trim();
   const summary = (body.summary ?? "").trim();
@@ -42,10 +45,19 @@ export async function POST(req: Request) {
     store.roles.unshift(role);
   });
 
+  await logAuditEvent({
+    event: "role_published",
+    ip: getClientIp(req),
+    target: role.id,
+  });
+
   return NextResponse.json({ ok: true, role }, { status: 201 });
 }
 
 export async function DELETE(req: Request) {
+  const csrfError = verifySameOrigin(req);
+  if (csrfError) return csrfError;
+
   const denied = verifyAdminRequest(req);
   if (denied) return denied;
 
@@ -64,5 +76,12 @@ export async function DELETE(req: Request) {
   if (!deleted) {
     return NextResponse.json({ error: "Role not found." }, { status: 404 });
   }
+
+  await logAuditEvent({
+    event: "role_deleted",
+    ip: getClientIp(req),
+    target: id,
+  });
+
   return NextResponse.json({ ok: true, id });
 }

@@ -1,3 +1,5 @@
+import { stripHeaderCrlf } from "./security-utils";
+
 export interface EmailRecord {
   id: string;
   referenceId: string;
@@ -67,13 +69,19 @@ export function buildEnterpriseEmails(input: {
   const safeScope = escapeHtml(input.scope).replaceAll("\n", "<br/>");
   const safeRef = escapeHtml(input.referenceId);
 
+  const safeOwnerEmail = stripHeaderCrlf(input.ownerEmail);
+  const safeFromEmail = stripHeaderCrlf(input.fromEmail);
+  const safeReplyTo = stripHeaderCrlf(input.email);
+  const safeCompanyHeader = stripHeaderCrlf(input.company);
+  const safeRefHeader = stripHeaderCrlf(input.referenceId);
+
   const owner = {
     referenceId: input.referenceId,
     kind: "owner_alert" as const,
-    to: input.ownerEmail,
-    from: input.fromEmail,
-    replyTo: input.email,
-    subject: `[${input.referenceId}] Bayora Briefing Request — ${input.company}`,
+    to: safeOwnerEmail,
+    from: safeFromEmail,
+    replyTo: safeReplyTo,
+    subject: `[${safeRefHeader}] Bayora Briefing Request — ${safeCompanyHeader}`,
     textBody: [
       `New Bayora enterprise briefing request (${input.referenceId})`,
       "",
@@ -108,10 +116,10 @@ export function buildEnterpriseEmails(input: {
   const prospect = {
     referenceId: input.referenceId,
     kind: "prospect_confirmation" as const,
-    to: input.email,
-    from: input.fromEmail,
-    replyTo: input.ownerEmail,
-    subject: `Received: Your DomAiynLabs briefing request (${input.referenceId})`,
+    to: safeReplyTo,
+    from: safeFromEmail,
+    replyTo: safeOwnerEmail,
+    subject: `Received: Your DomAiynLabs briefing request (${safeRefHeader})`,
     textBody: [
       `Hello ${input.name},`,
       "",
@@ -159,13 +167,20 @@ export function buildTalentEmails(input: {
   const safePortfolio = escapeHtml(input.portfolio || "Not provided");
   const safeRef = escapeHtml(input.referenceId);
 
+  const safeOwnerEmail = stripHeaderCrlf(input.ownerEmail);
+  const safeFromEmail = stripHeaderCrlf(input.fromEmail);
+  const safeReplyTo = stripHeaderCrlf(input.email);
+  const safeNameHeader = stripHeaderCrlf(input.name);
+  const safeRoleHeader = stripHeaderCrlf(input.roleInterest);
+  const safeRefHeader = stripHeaderCrlf(input.referenceId);
+
   const owner = {
     referenceId: input.referenceId,
     kind: "owner_alert" as const,
-    to: input.ownerEmail,
-    from: input.fromEmail,
-    replyTo: input.email,
-    subject: `[${input.referenceId}] Talent Network — ${input.name} (${input.roleInterest})`,
+    to: safeOwnerEmail,
+    from: safeFromEmail,
+    replyTo: safeReplyTo,
+    subject: `[${safeRefHeader}] Talent Network — ${safeNameHeader} (${safeRoleHeader})`,
     textBody: [
       `New talent network registration (${input.referenceId})`,
       "",
@@ -191,10 +206,10 @@ export function buildTalentEmails(input: {
   const prospect = {
     referenceId: input.referenceId,
     kind: "talent_confirmation" as const,
-    to: input.email,
-    from: input.fromEmail,
-    replyTo: input.ownerEmail,
-    subject: `Received: DomAiynLabs talent network (${input.referenceId})`,
+    to: safeReplyTo,
+    from: safeFromEmail,
+    replyTo: safeOwnerEmail,
+    subject: `Received: DomAiynLabs talent network (${safeRefHeader})`,
     textBody: [
       `Hello ${input.name},`,
       "",

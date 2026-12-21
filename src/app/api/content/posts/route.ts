@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
 import { verifyAdminRequest } from "@/lib/admin-auth";
+import { logAuditEvent } from "@/lib/audit-log";
 import { mutateStore, readStore } from "@/lib/db";
 import type { BlogPost } from "@/lib/blog-data";
+import { getClientIp } from "@/lib/rate-limit";
+import { readJsonWithLimit, verifySameOrigin } from "@/lib/security-utils";
 
 export async function GET() {
   const store = await readStore();
@@ -9,15 +12,18 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  const csrfError = verifySameOrigin(req);
+  if (csrfError) return csrfError;
+
   const denied = verifyAdminRequest(req);
   if (denied) return denied;
 
-  let body: Partial<BlogPost> & { bodyText?: string };
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ error: "Invalid JSON payload." }, { status: 400 });
-  }
+  const parsed = await readJsonWithLimit<Partial<BlogPost> & { bodyText?: string }>(
+    req,
+    64 * 1024
+  );
+  if (!parsed.ok) return parsed.response;
+  const body = parsed.data;
 
   const title = (body.title ?? "").trim();
   const excerpt = (body.excerpt ?? "").trim();
@@ -63,10 +69,19 @@ export async function POST(req: Request) {
     store.posts.unshift(post);
   });
 
+  await logAuditEvent({
+    event: "post_published",
+    ip: getClientIp(req),
+    target: post.slug,
+  });
+
   return NextResponse.json({ ok: true, post }, { status: 201 });
 }
 
 export async function DELETE(req: Request) {
+  const csrfError = verifySameOrigin(req);
+  if (csrfError) return csrfError;
+
   const denied = verifyAdminRequest(req);
   if (denied) return denied;
 
@@ -85,5 +100,12 @@ export async function DELETE(req: Request) {
   if (!deleted) {
     return NextResponse.json({ error: "Article not found." }, { status: 404 });
   }
+
+  await logAuditEvent({
+    event: "post_deleted",
+    ip: getClientIp(req),
+    target: slug,
+  });
+
   return NextResponse.json({ ok: true, slug });
 }
