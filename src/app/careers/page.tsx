@@ -20,17 +20,15 @@ export default async function CareersPage() {
   const roles = await getOpenRoles();
 
   return (
-    <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
-      <div className="max-w-3xl">
-        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400">
-          {SITE.name} / Careers
-        </p>
-        <h1 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl">
-          Build sovereign infrastructure for trustworthy AI.
+    <section className="mx-auto max-w-[1200px] px-6 py-20 sm:px-10 sm:py-28">
+      <div className="max-w-2xl">
+        <p className="text-[13px] font-medium text-[#9c9ca5]">Careers</p>
+        <h1 className="mt-3 text-4xl font-medium leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl">
+          Build infrastructure for trustworthy AI.
         </h1>
-        <p className="mt-4 text-base leading-relaxed text-zinc-400">
-          We partner with security researchers, systems engineers, and product builders
-          focused on model resilience, adversarial testing, and verifiable AI assurance.
+        <p className="mt-4 text-[16px] leading-relaxed text-[#9c9ca5]">
+          We work with security researchers, systems engineers, and product builders
+          focused on model resilience and verifiable assurance.
         </p>
       </div>
 

@@ -27,7 +27,7 @@ export function BlogList({ posts }: { posts: BlogPost[] }) {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-col gap-4 rounded-lg border border-white/12 bg-[#0f1115] p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 border-y border-white/10 py-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative flex-1">
           <Search
             aria-hidden="true"
@@ -63,33 +63,30 @@ export function BlogList({ posts }: { posts: BlogPost[] }) {
       </div>
 
       {filtered.length > 0 ? (
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="divide-y divide-white/10 border-b border-white/10">
           {filtered.map((post) => (
             <Link
               key={post.slug}
               href={`/blog/${post.slug}`}
-              className="group flex h-full flex-col justify-between rounded-lg border border-white/12 bg-[#0f1115] p-7 transition-colors hover:border-white/25 hover:bg-[#13161c]"
+              className="group grid gap-4 py-9 transition-colors hover:bg-white/[0.02] md:grid-cols-12 md:items-baseline"
             >
-              <div>
-                <div className="flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-wider text-zinc-500">
-                  <span>{post.category}</span>
-                  <span>{post.readTime}</span>
-                </div>
-                <h2 className="mt-4 text-2xl font-semibold leading-snug tracking-tight text-white group-hover:text-zinc-100">
+              <div className="text-[13px] text-[#8d8d96] md:col-span-3">
+                <span className="text-zinc-300">{post.category}</span>
+                <span className="mx-2 text-zinc-600">&middot;</span>
+                <span>{post.date}</span>
+              </div>
+              <div className="md:col-span-7">
+                <h2 className="text-2xl font-medium leading-snug tracking-[-0.02em] text-white group-hover:underline group-hover:decoration-white/40 group-hover:underline-offset-4">
                   {post.title}
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+                <p className="mt-2.5 text-[15px] leading-relaxed text-[#9c9ca5]">
                   {post.excerpt}
                 </p>
               </div>
-
-              <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-4 text-xs text-zinc-400">
-                <span>
-                  {post.author} · {post.date}
-                </span>
-                <span className="inline-flex items-center gap-1 font-medium text-white">
+              <div className="text-[13px] text-[#9c9ca5] md:col-span-2 md:text-right">
+                <span className="inline-flex items-center gap-1 group-hover:text-white">
                   Read
-                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>
               </div>
             </Link>

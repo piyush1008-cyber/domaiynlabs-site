@@ -20,17 +20,15 @@ export default async function BlogPage() {
   const posts = await getPublishedPosts();
 
   return (
-    <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-28">
-      <div className="max-w-3xl">
-        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400">
-          {SITE.name} / Research &amp; Blog
-        </p>
-        <h1 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl">
+    <section className="mx-auto max-w-[1200px] px-6 py-20 sm:px-10 sm:py-28">
+      <div className="max-w-2xl">
+        <p className="text-[13px] font-medium text-[#9c9ca5]">Research &amp; Blog</p>
+        <h1 className="mt-3 text-4xl font-medium leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl">
           Insights, Research &amp; Perspectives.
         </h1>
-        <p className="mt-4 text-base leading-relaxed text-zinc-400">
-          Technical notes on adversarial evaluation, AI governance alignment, open-source
-          security tooling, and enterprise deployment readiness.
+        <p className="mt-4 text-[16px] leading-relaxed text-[#9c9ca5]">
+          Technical notes on adversarial evaluation, governance alignment, and
+          production AI security.
         </p>
       </div>
 

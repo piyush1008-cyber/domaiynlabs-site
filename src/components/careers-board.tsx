@@ -94,8 +94,8 @@ export function CareersBoard({ roles }: { roles: CareerRole[] }) {
 
   return (
     <div className="space-y-10">
-      {/* Filter Bar — Strictly aligned icons, clean-select (zero double arrows!) */}
-      <div className="rounded-lg border border-white/12 bg-[#0f1115] p-4 sm:p-5">
+      {/* Filter Bar — calm hairline layout */}
+      <div className="border-y border-white/10 py-5">
         <div className="grid gap-3 lg:grid-cols-12">
           <div className="relative lg:col-span-5">
             <Search
@@ -139,7 +139,7 @@ export function CareersBoard({ roles }: { roles: CareerRole[] }) {
           </div>
         </div>
 
-        <div className="mt-4 flex items-center justify-between border-t border-white/8 pt-3 text-xs text-zinc-400">
+        <div className="mt-4 flex items-center justify-between text-xs text-[#9c9ca5]">
           <span className="font-mono">
             {filteredRoles.length}{" "}
             {filteredRoles.length === 1 ? "open position" : "open positions"}
@@ -200,18 +200,17 @@ export function CareersBoard({ roles }: { roles: CareerRole[] }) {
           ))}
         </div>
       ) : (
-        <div className="rounded-lg border border-white/12 bg-[#0f1115] p-8 sm:p-10">
-          <div className="max-w-2xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">
+        <div className="pt-4">
+          <div className="max-w-xl">
+            <p className="text-[13px] font-medium text-[#9c9ca5]">
               No active listings
             </p>
-            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-white">
-              We are always interested in meeting exceptional engineers and researchers.
+            <h2 className="mt-2 text-2xl font-medium tracking-[-0.02em] text-white">
+              We are always interested in meeting strong engineers and researchers.
             </h2>
-            <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
-              There are no published openings matching your current view. Leave your details
-              below to join our talent network for future roles in AI security, red-teaming,
-              and systems engineering.
+            <p className="mt-2.5 text-[15px] leading-relaxed text-[#9c9ca5]">
+              There are no published roles matching this filter. Share your details below
+              and we will reach out when a relevant opening becomes available.
             </p>
           </div>
 

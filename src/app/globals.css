@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #090a0c;
-  --surface-dark: #0f1115;
-  --surface-dark-elevated: #15181e;
-  --border-dark: rgba(255, 255, 255, 0.1);
-  --paper: #f4f4f1;
-  --paper-card: #fbfbfa;
-  --border-light: rgba(15, 17, 21, 0.12);
-  --accent: #94a3b8;
-  --accent-signal: #3b5bdb;
+  --ink: #0a0a0b;
+  --ink-soft: #141416;
+  --white: #ffffff;
+  --stone: #f6f6f4;
+  --text-dark: #111112;
+  --text-muted-light: #5c5c63;
+  --text-muted-dark: #9c9ca5;
+  --rule-dark: rgba(255, 255, 255, 0.11);
+  --rule-light: rgba(17, 17, 18, 0.12);
 }
 
 @theme inline {
-  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --font-sans: var(--font-manrope), "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
   --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
 }
@@ -21,40 +21,24 @@
 html {
   scroll-behavior: smooth;
   background-color: var(--ink);
-  color: #e6e7eb;
-  color-scheme: dark;
+  color: #f2f2f3;
 }
 
 body {
   background-color: var(--ink);
-  color: #e6e7eb;
-  font-family: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  color: #f2f2f3;
+  font-family: var(--font-manrope), "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 section[id] {
   scroll-margin-top: 4.5rem;
 }
 
-/* Precision architectural grid texture for formal hero backdrop */
-.arch-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 72px 72px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 20%, transparent 90%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 20%, transparent 90%);
-}
-
-/* Editorial alabaster surface for institutional evidence report */
-.paper-surface {
-  background-color: var(--paper);
-  color: #111317;
-}
-
-/* Crisp custom select normalization (eliminates double arrows across browsers) */
+/* Crisp custom select normalization */
 .clean-select {
   appearance: none;
   -webkit-appearance: none;
@@ -66,39 +50,15 @@ section[id] {
   display: none;
 }
 
-/* Seamless fade for studio hardware render on pitch-black surface */
-.chip-blend {
-  mix-blend-mode: screen;
-  mask-image: radial-gradient(circle at center, black 56%, transparent 95%);
-  -webkit-mask-image: radial-gradient(circle at center, black 56%, transparent 95%);
+/* Seamless integration of matte-black hardware image into #0a0a0b canvas */
+.chip-seamless {
+  mix-blend-mode: lighten;
+  mask-image: radial-gradient(ellipse 68% 64% at 50% 50%, black 48%, transparent 94%);
+  -webkit-mask-image: radial-gradient(ellipse 68% 64% at 50% 50%, black 48%, transparent 94%);
 }
 
-/* Crisp print stylesheet so "Print / Save PDF" outputs a formal report */
-@media print {
-  html,
-  body {
-    background: #ffffff !important;
-    color: #111317 !important;
-  }
-
-  .print-hidden {
-    display: none !important;
-  }
-
-  .print-surface {
-    background: #ffffff !important;
-    color: #111317 !important;
-    border: none !important;
-    box-shadow: none !important;
-    max-height: none !important;
-    overflow: visible !important;
-    padding: 0 !important;
-  }
-}
-
-/* Crisp accessible focus ring */
 :focus-visible {
-  outline: 2px solid #93c5fd;
+  outline: 1.5px solid #9ca3af;
   outline-offset: 2px;
 }
 
@@ -114,5 +74,27 @@ section[id] {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111112 !important;
+  }
+
+  .print-hidden {
+    display: none !important;
+  }
+
+  .print-surface {
+    background: #ffffff !important;
+    color: #111112 !important;
+    border: none !important;
+    box-shadow: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
   }
 }

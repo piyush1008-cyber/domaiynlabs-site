@@ -10,7 +10,6 @@ export const SITE = {
   copyright: "© 2026 DomAiynLabs. All rights reserved.",
   navLinks: [
     { label: "Bayora", href: "/#bayora" },
-    { label: "Architecture", href: "/#architecture" },
     { label: "Assurance", href: "/#evidence" },
     { label: "Koala", href: "/#koala" },
     { label: "Careers", href: "/careers" },

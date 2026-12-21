@@ -1,78 +1,46 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import { SITE } from "@/lib/site-config";
 
 export function SiteFooter() {
   return (
-    <footer className="print-hidden border-t border-white/10 bg-[#090a0c] text-zinc-300">
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
+    <footer className="print-hidden border-t border-white/10 bg-[#0a0a0b] text-zinc-300">
+      <div className="mx-auto max-w-[1200px] px-6 py-16 sm:px-10 sm:py-20">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-5">
             <Link
               href="/"
-              className="inline-flex items-center gap-2.5 text-[15px] font-semibold tracking-tight text-white"
+              className="text-[15px] font-semibold tracking-[-0.02em] text-white"
             >
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                className="h-5 w-5 text-white"
-                fill="none"
-              >
-                <rect
-                  x="2"
-                  y="2"
-                  width="20"
-                  height="20"
-                  rx="3"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeOpacity="0.45"
-                />
-                <rect
-                  x="6.5"
-                  y="6.5"
-                  width="11"
-                  height="11"
-                  rx="1.5"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                />
-                <rect x="10.25" y="10.25" width="3.5" height="3.5" fill="currentColor" />
-              </svg>
-              <span>{SITE.name}</span>
+              {SITE.name}
             </Link>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-zinc-400">
-              {SITE.tagline}. Enterprise AI assurance via Bayora and open-source security
-              tooling via Koala.
+            <p className="mt-3 max-w-xs text-[13.5px] leading-relaxed text-[#9c9ca5]">
+              {SITE.tagline}. Enterprise AI assurance and open-source security software.
             </p>
             <a
               href={`mailto:${SITE.email}`}
-              className="mt-5 inline-flex items-center gap-1.5 border-b border-white/25 pb-0.5 text-sm text-zinc-200 transition-colors hover:border-white hover:text-white"
+              className="mt-5 inline-block text-[13.5px] text-zinc-200 underline decoration-white/25 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
             >
-              <span>{SITE.email}</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              {SITE.email}
             </a>
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7">
             <div>
-              <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500">
-                Platform
-              </h3>
-              <ul className="mt-4 space-y-2.5 text-sm">
+              <h3 className="text-[12px] font-medium text-[#9c9ca5]">Products</h3>
+              <ul className="mt-4 space-y-2.5 text-[13.5px]">
                 <li>
                   <Link href="/#bayora" className="text-zinc-300 transition-colors hover:text-white">
-                    Bayora Enterprise
+                    Bayora
                   </Link>
                 </li>
                 <li>
                   <Link href="/#architecture" className="text-zinc-300 transition-colors hover:text-white">
-                    Security Architecture
+                    Architecture
                   </Link>
                 </li>
                 <li>
                   <Link href="/#evidence" className="text-zinc-300 transition-colors hover:text-white">
-                    Assurance Report
+                    Assurance report
                   </Link>
                 </li>
                 <li>
@@ -80,25 +48,17 @@ export function SiteFooter() {
                     href={SITE.githubKoala}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-zinc-300 transition-colors hover:text-white"
+                    className="text-zinc-300 transition-colors hover:text-white"
                   >
-                    <span>Koala Open Source</span>
-                    <ArrowUpRight className="h-3 w-3" />
+                    Koala (GitHub)
                   </a>
                 </li>
               </ul>
             </div>
 
             <div>
-              <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500">
-                Company
-              </h3>
-              <ul className="mt-4 space-y-2.5 text-sm">
-                <li>
-                  <Link href="/#domaiyn" className="text-zinc-300 transition-colors hover:text-white">
-                    Overview
-                  </Link>
-                </li>
+              <h3 className="text-[12px] font-medium text-[#9c9ca5]">Company</h3>
+              <ul className="mt-4 space-y-2.5 text-[13.5px]">
                 <li>
                   <Link href="/blog" className="text-zinc-300 transition-colors hover:text-white">
                     Research &amp; Blog
@@ -111,30 +71,28 @@ export function SiteFooter() {
                 </li>
                 <li>
                   <Link href="/admin" className="text-zinc-400 transition-colors hover:text-white">
-                    Operations Console
+                    Console
                   </Link>
                 </li>
               </ul>
             </div>
 
             <div>
-              <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-500">
-                Governance
-              </h3>
-              <ul className="mt-4 space-y-2.5 text-sm">
+              <h3 className="text-[12px] font-medium text-[#9c9ca5]">Governance</h3>
+              <ul className="mt-4 space-y-2.5 text-[13.5px]">
                 <li>
                   <Link href="/security" className="text-zinc-300 transition-colors hover:text-white">
-                    Security Disclosure
+                    Security
                   </Link>
                 </li>
                 <li>
                   <Link href="/privacy" className="text-zinc-300 transition-colors hover:text-white">
-                    Privacy Policy
+                    Privacy
                   </Link>
                 </li>
                 <li>
                   <Link href="/terms" className="text-zinc-300 transition-colors hover:text-white">
-                    Terms of Service
+                    Terms
                   </Link>
                 </li>
               </ul>
@@ -142,11 +100,9 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 flex flex-col justify-between gap-2 border-t border-white/10 pt-6 text-[12px] text-[#7c7c85] sm:flex-row">
           <p>{SITE.copyright}</p>
-          <p className="font-mono tracking-wide text-zinc-500">
-            BAYORA / KOALA
-          </p>
+          <p>Build with Koala. Scale with Bayora.</p>
         </div>
       </div>
     </footer>

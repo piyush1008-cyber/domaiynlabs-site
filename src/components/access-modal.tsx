@@ -123,12 +123,12 @@ export function AccessModal({ open, initialScope = "", onClose }: AccessModalPro
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative w-full max-w-lg rounded-lg border border-white/15 bg-[#0f1115] p-6 text-zinc-100 shadow-2xl sm:p-8">
+      <div className="relative w-full max-w-lg rounded-sm border border-white/12 bg-[#0e0e10] p-7 text-zinc-100 shadow-2xl sm:p-9">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close"
-          className="absolute right-4 top-4 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-white/10 text-zinc-400 transition-colors hover:bg-white/10 hover:text-white"
+          className="absolute right-5 top-5 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm text-zinc-400 transition-colors hover:bg-white/10 hover:text-white"
         >
           <X className="h-4 w-4" />
         </button>
@@ -184,12 +184,12 @@ export function AccessModal({ open, initialScope = "", onClose }: AccessModalPro
           </div>
         ) : (
           <>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400">
-              Bayora / Enterprise Briefing
+            <p className="text-[12px] font-medium text-[#9c9ca5]">
+              Bayora / Enterprise Access
             </p>
             <h2
               id="access-modal-title"
-              className="mt-2 text-2xl font-semibold tracking-tight text-white"
+              className="mt-2 font-serif text-4xl tracking-[-0.02em] text-white"
             >
               Start with evidence.
             </h2>
@@ -340,7 +340,7 @@ export function AccessModal({ open, initialScope = "", onClose }: AccessModalPro
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-white px-5 py-3 text-sm font-semibold text-[#090a0c] transition-colors hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-sm bg-white px-5 py-3 text-sm font-medium text-[#0a0a0b] transition-colors hover:bg-zinc-200 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <span>{submitting ? "Submitting request..." : "Request enterprise access"}</span>
                 <ArrowUpRight className="h-4 w-4" />
