@@ -18,7 +18,7 @@ export function SiteHeader() {
   const pathname = usePathname();
   const { openAccessModal } = useSiteModals();
   const [scrolled, setScrolled] = useState(false);
-  const [darkNav, setDarkNav] = useState(false);
+  const [darkNav, setDarkNav] = useState(pathname !== "/");
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -40,12 +40,20 @@ export function SiteHeader() {
         setDarkNav(true);
       }
     };
+    const onThemeEvent = (e: Event) => {
+      const ce = e as CustomEvent<{ dark?: boolean }>;
+      if (pathname === "/" && typeof ce.detail?.dark === "boolean") {
+        setDarkNav(ce.detail.dark);
+      }
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("domaiyn-theme", onThemeEvent as EventListener);
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      window.removeEventListener("domaiyn-theme", onThemeEvent as EventListener);
     };
   }, [pathname]);
 

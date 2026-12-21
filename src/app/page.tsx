@@ -1,19 +1,19 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SITE } from "@/lib/site-config";
-import { LuxuryScrollExperience } from "@/components/luxury-scroll-experience";
+import { DigitalFootprintExperience } from "@/components/digital-footprint-experience";
 import { AttackSimulator } from "@/components/attack-simulator";
+import { BayoraMeshEmblem } from "@/components/bayora-mesh-emblem";
 import { KoalaQuickstart } from "@/components/koala-quickstart";
 import { ExploreReportButton, RequestBriefingButton } from "@/components/home-cta";
 
 export default function HomePage() {
   return (
     <>
-      {/* CONTINUOUS SCROLL-MORPHING LUXURY WORLD (Ivory → Crimson Noir → Emerald Velvet → Smoked Slate) */}
-      <LuxuryScrollExperience />
+      {/* INTERACTIVE DIGITAL FOOTPRINT & CLICK-TO-LEAK SCROLL EXPERIENCE */}
+      <DigitalFootprintExperience />
 
-      {/* INTERACTIVE DEFENSE LAB (Clean Editorial Apple Porcelain Chapter) */}
+      {/* INTERACTIVE DEFENSE LAB (Warm Silk Ivory Chapter) */}
       <AttackSimulator />
 
       {/* FULL-BLEED ARCHITECTURAL SPLIT: BAYORA (Emerald Velvet) & KOALA (Warm Silk Ivory) */}
@@ -30,31 +30,20 @@ export default function HomePage() {
         <article className="flex flex-col justify-between bg-gradient-to-b from-[#033622] to-[#011a10] px-8 py-24 text-[#f6f5f0] sm:px-14 sm:py-32 lg:px-16">
           <div className="max-w-lg">
             <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#d4b872]">
-              Enterprise Assurance
+              Enterprise AI Firewall &amp; Assurance
             </p>
             <h3 className="mt-4 font-serif text-[52px] leading-none tracking-[-0.02em] text-white sm:text-[64px]">
               Bayora
             </h3>
             <p className="mt-6 text-[15.5px] leading-[1.7] text-emerald-100/75">
-              Isolated sandboxes, continuous red-team stress suites, real-time prompt
-              interception, and audit-sealed evidence built for regulated deployments.
+              360° AI security for production deployments: isolated sandboxes, continuous
+              red-team stress suites, real-time leak interception, and audit-sealed
+              compliance evidence.
             </p>
           </div>
 
-          <div className="my-14 flex justify-center lg:justify-start">
-            <div className="w-56 overflow-hidden rounded-full sm:w-64">
-              <Image
-                src="/images/bayora-chip.jpg"
-                alt="Bayora enterprise security processor"
-                width={420}
-                height={420}
-                className="h-[118%] w-[118%] scale-110 object-cover mix-blend-lighten"
-                style={{
-                  maskImage: "radial-gradient(circle, black 44%, transparent 72%)",
-                  WebkitMaskImage: "radial-gradient(circle, black 44%, transparent 72%)",
-                }}
-              />
-            </div>
+          <div className="my-12 flex justify-center lg:justify-start">
+            <BayoraMeshEmblem />
           </div>
 
           <div className="flex flex-wrap items-center gap-4 border-t border-white/15 pt-8">
@@ -67,14 +56,15 @@ export default function HomePage() {
         <article className="flex flex-col justify-between bg-[#f7f4ee] px-8 py-24 text-[#161411] sm:px-14 sm:py-32 lg:px-16">
           <div className="min-w-0 max-w-lg">
             <p className="text-[11px] font-medium uppercase tracking-[0.26em] text-[#006039]">
-              Open Source Perimeter
+              Open Source Perimeter Guardrails
             </p>
             <h3 className="mt-4 font-serif text-[52px] leading-none tracking-[-0.02em] text-[#161411] sm:text-[64px]">
               Koala
             </h3>
             <p className="mt-6 text-[15.5px] leading-[1.7] text-[#57534e]">
-              Transparent open-source security tooling so developers and researchers can
-              inspect, sanitize, and defend models directly—no enterprise gate.
+              Transparent open-source AI security tooling so developers and researchers
+              can sanitize prompts, block malicious links, and defend models directly—no
+              enterprise gate.
             </p>
 
             <div className="my-12 min-w-0">
@@ -109,11 +99,11 @@ export default function HomePage() {
             Trust is engineered, never assumed.
           </p>
           <h2 className="mt-5 text-[clamp(2.4rem,5vw,4.25rem)] font-medium leading-[1.04] tracking-[-0.03em] text-white">
-            Every AI needs a shield.
+            Stop the leak before the click spreads.
           </h2>
           <p className="mx-auto mt-6 max-w-md text-[15.5px] leading-relaxed text-zinc-400">
-            Arrange a private walkthrough of Bayora and Koala before your next model
-            enters production.
+            Arrange a private walkthrough of Bayora and Koala before your next AI agent
+            touches live customer data.
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <RequestBriefingButton label="Request private briefing" variant="gold" />
