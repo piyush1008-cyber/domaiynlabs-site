@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, CheckCircle2, Mail, X } from "lucide-react";
 import { SITE } from "@/lib/site-config";
+import { SelectMenu } from "./select-menu";
 
 interface AccessModalProps {
   open: boolean;
@@ -254,28 +255,20 @@ export function AccessModal({ open, initialScope = "", onClose }: AccessModalPro
                   <label htmlFor="access-system" className="block text-xs font-medium text-zinc-300">
                     System type
                   </label>
-                  <div className="relative mt-1.5">
-                    <select
+                  <div className="mt-1.5">
+                    <SelectMenu
                       id="access-system"
                       value={modelType}
-                      onChange={(e) => setModelType(e.target.value)}
-                      className="clean-select w-full cursor-pointer rounded-xl border border-white/15 bg-[#15151d] px-3.5 py-2.5 pr-9 text-sm text-white transition-colors focus:border-violet-400 focus:outline-none"
-                    >
-                      <option value="LLM / RAG application">LLM / RAG application</option>
-                      <option value="Autonomous AI agent">Autonomous AI agent</option>
-                      <option value="Fine-tuned foundation model">Fine-tuned model</option>
-                      <option value="Multimodal AI system">Multimodal system</option>
-                    </select>
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400"
-                    >
-                      <path d="m6 9 6 6 6-6" />
-                    </svg>
+                      onChange={setModelType}
+                      ariaLabel="System type"
+                      heightClass="h-[42px]"
+                      options={[
+                        "LLM / RAG application",
+                        "Autonomous AI agent",
+                        "Fine-tuned foundation model",
+                        "Multimodal AI system",
+                      ]}
+                    />
                   </div>
                 </div>
               </div>

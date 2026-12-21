@@ -5,11 +5,11 @@ import {
   ArrowUpRight,
   Building2,
   CheckCircle2,
-  ChevronDown,
   Clock,
   MapPin,
   Search,
 } from "lucide-react";
+import { SelectMenu } from "./select-menu";
 import {
   DEPARTMENTS,
   JOB_TYPES,
@@ -108,74 +108,29 @@ export function CareersBoard() {
           </div>
 
           <div className="grid gap-3 sm:grid-cols-3 lg:col-span-7">
-            <div className="relative">
-              <Building2
-                aria-hidden="true"
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500"
-              />
-              <select
-                value={department}
-                onChange={(e) => setDepartment(e.target.value)}
-                aria-label="Department"
-                className="clean-select h-11 w-full cursor-pointer rounded-md border border-white/15 bg-[#090a0c] pl-10 pr-9 text-sm text-zinc-100 transition-colors focus:border-slate-400 focus:outline-none"
-              >
-                {DEPARTMENTS.map((d) => (
-                  <option key={d} value={d}>
-                    {d}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown
-                aria-hidden="true"
-                className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400"
-              />
-            </div>
+            <SelectMenu
+              value={department}
+              onChange={setDepartment}
+              options={DEPARTMENTS}
+              ariaLabel="Department"
+              icon={<Building2 aria-hidden="true" className="h-4 w-4" />}
+            />
 
-            <div className="relative">
-              <MapPin
-                aria-hidden="true"
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500"
-              />
-              <select
-                value={location}
-                onChange={(e) => setLocation(e.target.value)}
-                aria-label="Location"
-                className="clean-select h-11 w-full cursor-pointer rounded-md border border-white/15 bg-[#090a0c] pl-10 pr-9 text-sm text-zinc-100 transition-colors focus:border-slate-400 focus:outline-none"
-              >
-                {LOCATIONS.map((l) => (
-                  <option key={l} value={l}>
-                    {l}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown
-                aria-hidden="true"
-                className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400"
-              />
-            </div>
+            <SelectMenu
+              value={location}
+              onChange={setLocation}
+              options={LOCATIONS}
+              ariaLabel="Location"
+              icon={<MapPin aria-hidden="true" className="h-4 w-4" />}
+            />
 
-            <div className="relative">
-              <Clock
-                aria-hidden="true"
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500"
-              />
-              <select
-                value={jobType}
-                onChange={(e) => setJobType(e.target.value)}
-                aria-label="Job Type"
-                className="clean-select h-11 w-full cursor-pointer rounded-md border border-white/15 bg-[#090a0c] pl-10 pr-9 text-sm text-zinc-100 transition-colors focus:border-slate-400 focus:outline-none"
-              >
-                {JOB_TYPES.map((t) => (
-                  <option key={t} value={t}>
-                    {t}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown
-                aria-hidden="true"
-                className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400"
-              />
-            </div>
+            <SelectMenu
+              value={jobType}
+              onChange={setJobType}
+              options={JOB_TYPES}
+              ariaLabel="Job Type"
+              icon={<Clock aria-hidden="true" className="h-4 w-4" />}
+            />
           </div>
         </div>
 
@@ -300,26 +255,20 @@ export function CareersBoard() {
                 <label htmlFor="talent-area" className="block text-xs font-medium text-zinc-300">
                   Primary discipline
                 </label>
-                <div className="relative mt-1.5">
-                  <select
+                <div className="mt-1.5">
+                  <SelectMenu
                     id="talent-area"
                     value={roleInterest}
-                    onChange={(e) => setRoleInterest(e.target.value)}
-                    className="clean-select h-10 w-full cursor-pointer rounded-md border border-white/15 bg-[#090a0c] px-3.5 pr-9 text-sm text-white focus:border-slate-400 focus:outline-none"
-                  >
-                    <option value="AI Security Research">AI Security Research</option>
-                    <option value="Platform & Systems Engineering">
-                      Platform &amp; Systems Engineering
-                    </option>
-                    <option value="Applied ML / Evaluations">Applied ML / Evaluations</option>
-                    <option value="Product & Design">Product &amp; Design</option>
-                    <option value="Enterprise Security Advisory">
-                      Enterprise Security Advisory
-                    </option>
-                  </select>
-                  <ChevronDown
-                    aria-hidden="true"
-                    className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400"
+                    onChange={setRoleInterest}
+                    ariaLabel="Primary discipline"
+                    heightClass="h-10"
+                    options={[
+                      "AI Security Research",
+                      "Platform & Systems Engineering",
+                      "Applied ML / Evaluations",
+                      "Product & Design",
+                      "Enterprise Security Advisory",
+                    ]}
                   />
                 </div>
               </div>

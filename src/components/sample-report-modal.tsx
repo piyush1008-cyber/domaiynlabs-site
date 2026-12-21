@@ -124,14 +124,14 @@ export function SampleReportModal({
           {REPORT_CHECKLIST.map((item) => (
             <div
               key={item.number}
-              className="flex items-center justify-between gap-3 rounded-xl border border-black/10 bg-white px-3.5 py-2.5 text-xs"
+              className={`flex items-center justify-between gap-3 rounded-md border border-black/10 bg-white px-3.5 py-2.5 text-xs`}
             >
               <div className="flex items-center gap-2.5">
                 <span className="font-mono text-zinc-400">{item.number}</span>
                 <span className="font-medium text-zinc-900">{item.label}</span>
               </div>
               <span
-                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-medium ${
+                className={`inline-flex items-center gap-1 rounded px-2 py-0.5 font-medium ${
                   stage === "after"
                     ? "bg-emerald-50 text-emerald-700"
                     : "bg-amber-50 text-amber-800"
@@ -165,7 +165,7 @@ export function SampleReportModal({
                   key={trace.id}
                   type="button"
                   onClick={() => setActiveTraceId(trace.id)}
-                  className={`cursor-pointer rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+                  className={`cursor-pointer rounded border px-3 py-1 text-xs font-medium transition-colors ${
                     activeTraceId === trace.id
                       ? "border-[#111114] bg-[#111114] text-white"
                       : "border-black/12 bg-zinc-50 text-zinc-700 hover:bg-zinc-100"
