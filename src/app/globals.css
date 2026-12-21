@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #090a0c;
+  --surface-dark: #0f1115;
+  --surface-dark-elevated: #15181e;
+  --border-dark: rgba(255, 255, 255, 0.1);
+  --paper: #f4f4f1;
+  --paper-card: #fbfbfa;
+  --border-light: rgba(15, 17, 21, 0.12);
+  --accent: #94a3b8;
+  --accent-signal: #3b5bdb;
+}
+
+@theme inline {
+  --font-sans: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--ink);
+  color: #e6e7eb;
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--ink);
+  color: #e6e7eb;
+  font-family: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+/* Precision architectural grid texture for formal hero backdrop */
+.arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 20%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, black 20%, transparent 90%);
+}
+
+/* Editorial alabaster surface for institutional evidence report */
+.paper-surface {
+  background-color: var(--paper);
+  color: #111317;
+}
+
+/* Crisp custom select normalization (eliminates double arrows across browsers) */
+.clean-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: none;
+}
+
+.clean-select::-ms-expand {
+  display: none;
+}
+
+/* Seamless fade for studio hardware render on pitch-black surface */
+.chip-blend {
+  mix-blend-mode: screen;
+  mask-image: radial-gradient(circle at center, black 56%, transparent 95%);
+  -webkit-mask-image: radial-gradient(circle at center, black 56%, transparent 95%);
+}
+
+/* Crisp accessible focus ring */
+:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
