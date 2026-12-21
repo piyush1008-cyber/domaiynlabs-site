@@ -45,20 +45,20 @@ interface Shockwave {
 }
 
 const NODE_DEFS: FootprintNodeDef[] = [
-  { id: "prompt", label: "System Prompt", sample: "SYS::override=false", nx: 0.62, ny: 0.44, category: "model", importance: 1.25 },
-  { id: "keys", label: "API Keys", sample: "sk-live-9f8a…42c", nx: 0.74, ny: 0.25, category: "secret", importance: 1.15 },
-  { id: "pii", label: "Customer PII", sample: "ssn: 412-**-8901", nx: 0.84, ny: 0.48, category: "pii", importance: 1.2 },
-  { id: "jwt", label: "Auth Tokens", sample: "jwt.eyJhbGci…", nx: 0.56, ny: 0.26, category: "secret", importance: 1.0 },
-  { id: "rag", label: "RAG Documents", sample: "board_q4.pdf", nx: 0.48, ny: 0.52, category: "model", importance: 1.05 },
-  { id: "bank", label: "Bank Records", sample: "iban: CH93-0076…", nx: 0.78, ny: 0.71, category: "pii", importance: 1.1 },
-  { id: "sql", label: "SQL Database", sample: "SELECT * FROM users", nx: 0.63, ny: 0.69, category: "system", importance: 1.15 },
-  { id: "cookie", label: "Session Cookies", sample: "sid=a9f1d0e8…", nx: 0.45, ny: 0.31, category: "secret", importance: 0.92 },
-  { id: "mail", label: "Private Emails", sample: "fwd: m&a_terms", nx: 0.89, ny: 0.29, category: "pii", importance: 0.95 },
-  { id: "weights", label: "Model Weights", sample: "ckpt_v4.safetensors", nx: 0.71, ny: 0.53, category: "model", importance: 1.0 },
-  { id: "oauth", label: "OAuth Grants", sample: "grant_secret=***", nx: 0.52, ny: 0.73, category: "secret", importance: 0.92 },
+  { id: "prompt", label: "System Prompt", sample: "SYS::override=false", nx: 0.65, ny: 0.44, category: "model", importance: 1.25 },
+  { id: "keys", label: "API Keys", sample: "sk-live-9f8a…42c", nx: 0.76, ny: 0.25, category: "secret", importance: 1.15 },
+  { id: "pii", label: "Customer PII", sample: "ssn: 412-**-8901", nx: 0.85, ny: 0.48, category: "pii", importance: 1.2 },
+  { id: "jwt", label: "Auth Tokens", sample: "jwt.eyJhbGci…", nx: 0.59, ny: 0.26, category: "secret", importance: 1.0 },
+  { id: "rag", label: "RAG Documents", sample: "board_q4.pdf", nx: 0.53, ny: 0.53, category: "model", importance: 1.05 },
+  { id: "bank", label: "Bank Records", sample: "iban: CH93-0076…", nx: 0.79, ny: 0.71, category: "pii", importance: 1.1 },
+  { id: "sql", label: "SQL Database", sample: "SELECT * FROM users", nx: 0.66, ny: 0.69, category: "system", importance: 1.15 },
+  { id: "cookie", label: "Session Cookies", sample: "sid=a9f1d0e8…", nx: 0.51, ny: 0.34, category: "secret", importance: 0.92 },
+  { id: "mail", label: "Private Emails", sample: "fwd: m&a_terms", nx: 0.9, ny: 0.29, category: "pii", importance: 0.95 },
+  { id: "weights", label: "Model Weights", sample: "ckpt_v4.safetensors", nx: 0.73, ny: 0.53, category: "model", importance: 1.0 },
+  { id: "oauth", label: "OAuth Grants", sample: "grant_secret=***", nx: 0.56, ny: 0.73, category: "secret", importance: 0.92 },
   { id: "cloud", label: "Cloud Creds", sample: "AWS_SECRET=AKIA…", nx: 0.91, ny: 0.64, category: "system", importance: 0.95 },
-  { id: "wiki", label: "Internal Wiki", sample: "ops_runbook.md", nx: 0.39, ny: 0.68, category: "model", importance: 0.88 },
-  { id: "hook", label: "Webhook Keys", sample: "whsec_d4a8…", nx: 0.65, ny: 0.16, category: "system", importance: 0.88 },
+  { id: "wiki", label: "Internal Wiki", sample: "ops_runbook.md", nx: 0.48, ny: 0.68, category: "model", importance: 0.88 },
+  { id: "hook", label: "Webhook Keys", sample: "whsec_d4a8…", nx: 0.68, ny: 0.16, category: "system", importance: 0.88 },
 ];
 
 const EDGES: [number, number][] = [
@@ -238,13 +238,13 @@ export function DigitalFootprintExperience() {
       });
 
       // Immediate burst of leaking data fragments right at the click point!
-      for (let i = 0; i < 24; i++) {
-        const ang = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.3;
-        const speed = 1.6 + Math.random() * 3.8;
+      for (let i = 0; i < 20; i++) {
+        const ang = (Math.PI * 2 * i) / 20 + (Math.random() - 0.5) * 0.28;
+        const speed = 2.4 + Math.random() * 4.2;
         const sink = LEAK_SINKS[i % LEAK_SINKS.length];
         eng.particles.push({
-          x: ox,
-          y: oy,
+          x: ox + Math.cos(ang) * 18,
+          y: oy + Math.sin(ang) * 18,
           vx: Math.cos(ang) * speed,
           vy: Math.sin(ang) * speed,
           ox,
@@ -682,8 +682,8 @@ export function DigitalFootprintExperience() {
 
           ctx.font = "500 9.5px 'JetBrains Mono', monospace";
           ctx.fillStyle = `rgba(248, 113, 113, ${0.8 * eng.breachMix})`;
-          ctx.textAlign = sink.nx > 0.8 ? "right" : "left";
-          ctx.fillText(`↗ ${sink.label}`, sink.nx > 0.8 ? sx - 9 : sx + 9, sy + 3);
+          ctx.textAlign = sink.nx > 0.78 ? "right" : "left";
+          ctx.fillText(`↗ ${sink.label}`, sink.nx > 0.78 ? sx - 9 : sx + 9, sy + 3);
         }
       }
 
@@ -712,7 +712,7 @@ export function DigitalFootprintExperience() {
         ctx.fillStyle = rgbStr(col, p.alpha);
         ctx.fill();
 
-        if (i % 2 === 0 && p.alpha > 0.12) {
+        if (i % 3 === 0 && p.alpha > 0.16 && Math.hypot(p.x - p.ox, p.y - p.oy) > 34) {
           ctx.font = "500 9.5px 'JetBrains Mono', monospace";
           ctx.textAlign = "left";
           ctx.fillStyle =
